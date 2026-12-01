@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 
 const links = [
   ['Home', '/'], ['About Us', '/about-us'], ['Rooms & Suites', '/rooms'],
-  ['Facilities', '/facilities'], ['Gallery', '/gallery'],
+  ['Restaurant', '/dining'], ['Facilities', '/facilities'], ['Gallery', '/gallery'],
   ['Location & Access', '/location'], ['Contact', '/contact']
 ] as const;
 
@@ -14,6 +14,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const isWarmTheme = pathname === '/' || pathname === '/about-us' || pathname === '/rooms' || pathname === '/room-detail' || pathname === '/dining' || pathname === '/location' || pathname === '/contact' || pathname === '/book-now';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -23,14 +24,14 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header className={`site-header ${isWarmTheme ? 'home-header' : ''} ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="site-header__inner">
         <Link className="site-brand" href="/" onClick={() => setOpen(false)}>
           <span className="site-brand__mark">HU</span>
           <span><span className="site-brand__name">HU&apos;U</span><span className="site-brand__meta">Gili Trawangan</span></span>
         </Link>
         <nav className="site-nav" aria-label="Primary navigation">
-          {links.map(([label, href]) => <Link key={href} href={href} className={pathname === href ? 'active' : ''}>{label}</Link>)}
+          {links.map(([label, href]) => <Link key={href} href={href} className={pathname === href || (href === '/rooms' && pathname === '/room-detail') ? 'active' : ''}>{label}</Link>)}
         </nav>
         <div className="site-actions">
           <Link className="site-button" href="/book-now">Book Now</Link>

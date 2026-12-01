@@ -1,4 +1,79 @@
-import { PageIntro } from '@/components/PageIntro';
-import { SiteCard } from '@/components/SiteCard';
+import Image from 'next/image';
+import Link from 'next/link';
 
-export default function AboutUs() { return <><PageIntro eyebrow="Essence & Heritage" title="A quieter kind of island luxury." description="HU'U is imagined as a beachfront sanctuary on Gili Trawangan, pairing natural timber architecture, organic textures, and the unhurried rhythm of the Lombok coast." /><section className="content-wrap"><div className="contact-grid"><div><span className="eyebrow">Our philosophy</span><h2>Designed around the sea, shaped by stillness.</h2><p>Barefoot luxury steps away from gentle sea waves, inspired by contemporary tropical vernacular architecture with warm reclaimed teak, organic linen textures, and smooth limestone.</p><p>Every corner invites the whispering ocean breeze and golden sunset silhouettes to become your personal living artwork.</p></div><div className="info-card"><div className="icon-tile">✦</div><h3>Modern Tropical Sanctuary</h3><p>Operational hotel details are intentionally left for the hotel team to confirm.</p><div className="notice">Placeholder: official history, ownership, sustainability commitments, and team information.</div></div></div></section><section className="content-wrap bg-surface-low max-w-none"><div className="mx-auto max-w-7xl"><span className="eyebrow">What guides us</span><h2>Warm, considered, and close to nature.</h2><div className="info-grid"><SiteCard title="Natural materials" icon="⌁">Warm timber, organic linen, and smooth limestone create a calm architectural language.</SiteCard><SiteCard title="Ocean connection" icon="◌">Open views, coastal breezes, and a direct relationship with the shoreline shape the guest experience.</SiteCard><SiteCard title="Local warmth" icon="♡">Hospitality is presented as relaxed, personal, and rooted in the character of Lombok.</SiteCard></div></div></section></>; }
+const photos = {
+  story: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=88',
+  sunrise: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=88',
+  sunset: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=88',
+  turtle: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1400&q=88'
+};
+
+function AboutPhoto({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
+  return <Image src={src} alt={alt} fill sizes={sizes} className="home-image" />;
+}
+
+export default function AboutUs() {
+  return (
+    <div className="about-page">
+      <section className="about-intro">
+        <div className="home-container about-intro__inner">
+          <div>
+            <span className="home-eyebrow home-eyebrow--muted">Our Story &amp; Philosophy</span>
+            <h1>Rooted in Bamboo, Warm Wood, and Island Hospitality</h1>
+          </div>
+          <p>Hu&apos;u Beach Front Hotel was created for travelers who seek stillness over spectacle—where Indonesian craftsmanship meets the gentle rhythm of Gili Trawangan.</p>
+        </div>
+      </section>
+
+      <section className="home-section about-story">
+        <div className="home-container home-split home-split--reverse">
+          <div className="home-photo about-photo--story">
+            <AboutPhoto src={photos.story} alt="Warm, open tropical hotel architecture surrounded by natural materials" sizes="(max-width: 900px) 100vw, 58vw" />
+          </div>
+          <div className="home-copy">
+            <span className="home-eyebrow home-eyebrow--muted">The Story</span>
+            <h2>Crafted with the Island, Not Over It</h2>
+            <p>Every beam of bamboo and plank of reclaimed wood at Hu&apos;u celebrates local Lombok artistry. Rather than sealing guests away from the tropics, our spaces open naturally to salt air, dappled palm shade, and the sound of breaking waves.</p>
+            <p>Our team welcomes every guest like a returning friend—with quiet attentiveness, local island guidance, and unhurried mornings by the shore.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section about-horizons">
+        <div className="home-container home-split">
+          <div className="home-copy">
+            <span className="home-eyebrow home-eyebrow--muted">One Shoreline, Two Horizons</span>
+            <h2>Sunrise and Sunset in the Same Place</h2>
+            <p>Positioned on a rare curve of Gili Trawangan&apos;s coastline, Hu&apos;u offers an unbroken panorama: the sun rises over the Lombok Strait in the morning and dips toward the western sea at dusk, both visible from the same stretch of sand.</p>
+            <Link className="home-text-link" href="/location">Explore Our Location <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className="about-horizon-grid">
+            <div className="home-photo">
+              <AboutPhoto src={photos.sunrise} alt="Morning light over the ocean" sizes="(max-width: 600px) 50vw, 29vw" />
+            </div>
+            <div className="home-photo">
+              <AboutPhoto src={photos.sunset} alt="Evening light over the ocean" sizes="(max-width: 600px) 50vw, 29vw" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section about-turtle">
+        <div className="home-container home-split home-split--even">
+          <div className="home-photo about-photo--turtle">
+            <AboutPhoto src={photos.turtle} alt="Sea turtle swimming in clear tropical water" sizes="(max-width: 900px) 100vw, 50vw" />
+          </div>
+          <div className="home-copy">
+            <span className="home-eyebrow home-eyebrow--muted">Marine Life &amp; Stewardship</span>
+            <h2>Living Alongside Turtle Point</h2>
+            <p>Our shoreline opens directly onto Turtle Point, a natural haven for green sea turtles. We encourage gentle, respectful reef exploration so the coral gardens and marine life can continue to thrive.</p>
+            <div className="about-actions">
+              <Link className="home-button home-button--solid" href="/rooms">Explore Rooms</Link>
+              <Link className="home-button home-button--dark-outline" href="/book-now">Book Your Stay</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
