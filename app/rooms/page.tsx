@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CalendarIcon } from '@/components/ActionIcons';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 
 type Room = {
   id: string;
@@ -61,7 +63,10 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
         </div>
         <div className="room-card__actions">
           <Link className="room-button room-button--outline" href={`/room-detail?room=${room.id}`}>View Details</Link>
-          <Link className="room-button room-button--solid" href={`/book-now?room=${room.id}`}>Book Now</Link>
+          <div className="booking-action-group">
+            <Link className="room-button room-button--solid" href={`/book-now?room=${room.id}`}><CalendarIcon />Book Now</Link>
+            <WhatsAppButton className="room-button room-button--whatsapp" />
+          </div>
         </div>
       </div>
     </article>

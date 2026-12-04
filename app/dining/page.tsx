@@ -4,7 +4,7 @@ import MenuTabs from './MenuTabs';
 import styles from './restaurant.module.css';
 
 const photos = {
-  hero: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=90',
+  hero: '/images/resto_main.jpg',
   dining: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88',
   shore: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',
   pavilion: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=88',
@@ -34,8 +34,8 @@ const moments = [
 ];
 
 const gallery = [
-  { title: 'Fresh island flavours', image: photos.dining, alt: 'A colourful selection of freshly prepared dishes' },
-  { title: 'Made for sharing', image: photos.dinner, alt: 'A thoughtfully arranged dinner table' }
+  { title: 'Fresh island flavours', image: '/images/food_banner.jpg', alt: 'A selection of freshly prepared island food' },
+  { title: 'Made for sharing', image: '/images/fruits.jpg', alt: 'Fresh tropical fruit' }
 ];
 
 export default function Dining() {
@@ -60,7 +60,7 @@ export default function Dining() {
       <section className={styles.intro}>
         <div className={`${styles.container} ${styles.introGrid}`}>
           <div className={styles.introPhoto}>
-            <Image src={photos.dining} alt="Island-inspired food served in a relaxed dining setting" fill sizes="(max-width: 900px) 100vw, 55vw" className={styles.coverImage} />
+            <Image src={"/images/food_dining.jpg"} alt="Island-inspired food served in a relaxed dining setting" fill sizes="(max-width: 900px) 100vw, 55vw" className={styles.coverImage} />
           </div>
           <div className={styles.introCopy}>
             <span className={styles.eyebrowMuted}>Hu&apos;u Kitchen &amp; Shore</span>

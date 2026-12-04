@@ -30,7 +30,8 @@
 .hero {
   position: relative;
   display: flex;
-  min-height: max(660px, min(850px, calc(100vh - 88px)));
+  min-height: calc(100vh - 88px);
+  min-height: calc(100svh - 88px);
   align-items: flex-end;
   overflow: hidden;
   background: var(--ink);
@@ -53,7 +54,7 @@
   z-index: 1;
   width: min(100%, 1280px);
   margin: 0 auto;
-  padding: 80px 40px 68px;
+  padding: 48px 40px 64px;
   animation: restaurant-fade-up .8s cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -79,9 +80,9 @@
 }
 
 .hero h1 {
-  margin: 14px 0 18px;
+  margin: 12px 0 14px;
   color: var(--cream);
-  font-size: clamp(48px, 7vw, 78px);
+  font-size: clamp(38px, 5vw, 60px);
   line-height: 1.04;
 }
 
@@ -89,7 +90,7 @@
   max-width: 630px;
   margin: 0;
   color: var(--cream);
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1.75;
 }
 
@@ -97,7 +98,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 22px;
 }
 
 .intro,
@@ -447,20 +448,21 @@
   }
 
   .hero {
-    min-height: 690px;
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
   }
 
   .heroContent {
-    padding-top: 56px;
+    padding-top: 34px;
     padding-bottom: 40px;
   }
 
   .hero h1 {
-    font-size: clamp(44px, 12vw, 60px);
+    font-size: clamp(32px, 8vw, 46px);
   }
 
   .hero p {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .actions {

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { CalendarIcon } from './ActionIcons';
+import { WhatsAppButton } from './WhatsAppButton';
 
 const links = [
   ['Home', '/'], ['About Us', '/about-us'], ['Rooms & Suites', '/rooms'],
@@ -34,14 +36,18 @@ export function Header() {
           {links.map(([label, href]) => <Link key={href} href={href} className={pathname === href || (href === '/rooms' && pathname === '/room-detail') ? 'active' : ''}>{label}</Link>)}
         </nav>
         <div className="site-actions">
-          <Link className="site-button" href="/book-now">Book Now</Link>
+          <Link className="site-button" href="/book-now"><CalendarIcon />Book Now</Link>
+          <WhatsAppButton className="site-button site-button--whatsapp" />
           <button className={`site-menu-button ${open ? 'is-open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(value => !value)}>
             <span className="menu-icon"><i /><i /><i /></span>
           </button>
         </div>
         <nav className={`site-mobile-nav ${open ? 'is-open' : ''}`} aria-label="Mobile navigation">
           {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-          <Link className="site-button" href="/book-now" onClick={() => setOpen(false)}>Book Now</Link>
+          <div className="site-mobile-actions">
+            <Link className="site-button" href="/book-now" onClick={() => setOpen(false)}><CalendarIcon />Book Now</Link>
+            <WhatsAppButton className="site-button site-button--whatsapp" />
+          </div>
         </nav>
       </div>
     </header>

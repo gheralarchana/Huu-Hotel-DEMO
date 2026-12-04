@@ -25,6 +25,9 @@ pnpm-debug.log*
 # Vercel
 .vercel/
 
+# Local originals of optimized site images
+/.image-source-backup/
+
 # OS and editor files
 .DS_Store
 Thumbs.db

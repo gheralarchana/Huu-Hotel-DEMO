@@ -1,15 +1,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import HomeHeroSlider from '@/components/HomeHeroSlider';
+import { CalendarIcon } from '@/components/ActionIcons';
+import { WhatsAppButton } from '@/components/WhatsAppButton';
 
 const photos = {
-  hero: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=90',
   welcome: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=88',
   sunrise: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=88',
   sunset: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=88',
   turtle: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1400&q=88',
-  premium: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1400&q=88',
-  deluxe: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1400&q=88',
-  coast: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=88'
+  premium: '/images/premium.jpg',
+  deluxe: '/images/deluxe.jpg'
 };
 
 function HomeImage({ src, alt, sizes, priority = false }: { src: string; alt: string; sizes: string; priority?: boolean }) {
@@ -19,22 +20,7 @@ function HomeImage({ src, alt, sizes, priority = false }: { src: string; alt: st
 export default function Home() {
   return (
     <div className="home-page">
-      <section className="home-hero">
-        <HomeImage src={photos.hero} alt="Bamboo beachfront pavilion on the white sand beach of Gili Trawangan" sizes="100vw" priority />
-        <div className="home-hero__shade" />
-        <div className="home-hero__content">
-          <div className="home-hero__copy">
-            <span className="home-eyebrow">Gili Trawangan, Lombok, Indonesia</span>
-            <h1>Place When U Can See Sunrise and Sunset in the Same Place</h1>
-            <p>An intimate bamboo and natural wood sanctuary on the shores of Gili Trawangan—where morning light rises over the sea and evening dusk settles on the same quiet sand.</p>
-          </div>
-          <div className="home-hero__actions">
-            <Link className="home-button home-button--accent" href="/rooms">Explore Rooms</Link>
-            <Link className="home-button home-button--outline" href="/book-now">Book Your Stay</Link>
-          </div>
-          <a className="home-scroll-link" href="#welcome">↓ <span>Scroll to discover</span></a>
-        </div>
-      </section>
+      <HomeHeroSlider />
 
       <section id="welcome" className="home-section home-welcome">
         <div className="home-container home-split">
@@ -46,7 +32,7 @@ export default function Home() {
             <Link className="home-text-link" href="/about-us">Read Our Story <span aria-hidden="true">→</span></Link>
           </div>
           <div className="home-photo home-photo--welcome">
-            <HomeImage src={photos.welcome} alt="Open-air bamboo beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />
+            <HomeImage src={"/images/bamboo.jpg"} alt="Open-air bamboo beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />
           </div>
         </div>
       </section>
@@ -119,7 +105,10 @@ export default function Home() {
               </div>
               <div className="home-room-actions">
                 <Link className="home-button home-button--solid" href="/rooms">View Details</Link>
-                <Link className="home-button home-button--dark-outline" href="/book-now">Book Now</Link>
+                <div className="booking-action-group">
+                  <Link className="home-button home-button--dark-outline" href="/book-now"><CalendarIcon />Book Now</Link>
+                  <WhatsAppButton className="home-button home-button--whatsapp" />
+                </div>
               </div>
             </article>
             <article className="home-room-card">
@@ -133,7 +122,10 @@ export default function Home() {
               </div>
               <div className="home-room-actions">
                 <Link className="home-button home-button--solid" href="/rooms">View Details</Link>
-                <Link className="home-button home-button--dark-outline" href="/book-now">Book Now</Link>
+                <div className="booking-action-group">
+                  <Link className="home-button home-button--dark-outline" href="/book-now"><CalendarIcon />Book Now</Link>
+                  <WhatsAppButton className="home-button home-button--whatsapp" />
+                </div>
               </div>
             </article>
           </div>
@@ -155,7 +147,7 @@ export default function Home() {
           </div>
           <div className="home-location-photo">
             <div className="home-photo home-photo--coast">
-              <HomeImage src={photos.coast} alt="Coastal shoreline of Gili Trawangan with turquoise water and white sand" sizes="(max-width: 900px) 100vw, 50vw" />
+              <HomeImage src="/images/main_slider3.jpg" alt="Pemandangan area hotel, kolam renang, dan kamar dari atas" sizes="(max-width: 900px) 100vw, 50vw" />
             </div>
             <div className="home-location-caption"><span>Gili Trawangan Shore</span><Link href="/location">Open Map</Link></div>
           </div>
