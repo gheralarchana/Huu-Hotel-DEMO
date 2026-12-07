@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 
-type RoomType = 'all' | 'premium' | 'deluxe';
+type RoomType = 'all' | 'superior' | 'deluxe';
 
 export function BookingForm({ initialRoomType = 'all' }: { initialRoomType?: RoomType }) {
   const [submitted, setSubmitted] = useState(false);
@@ -64,7 +64,7 @@ export function BookingForm({ initialRoomType = 'all' }: { initialRoomType?: Roo
         <label>Room Type
           <select name="roomType" defaultValue={initialRoomType}>
             <option value="all">All Accommodations</option>
-            <option value="premium">Premium Room</option>
+            <option value="superior">Superior Room</option>
             <option value="deluxe">Deluxe Room</option>
           </select>
         </label>

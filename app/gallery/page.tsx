@@ -1,5 +1,41 @@
 import Image from 'next/image';
 import { PageIntro } from '@/components/PageIntro';
 
-const images = [['Gili Trawangan beachfront panorama','https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=88'],['Oceanfront suite','https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1400&q=88'],['Infinity pool','https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1400&q=88'],['Beachfront dining','https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88']] as const;
-export default function Gallery() { return <><PageIntro eyebrow="Moments in Paradise" title="The island, in its own light." description="A visual preview of the beachfront atmosphere, architecture, dining, and slow moments expressed in the HU'U design concept." /><section className="content-wrap"><div className="photo-grid">{images.map(([alt, src], index) => <div className={index === 0 ? 'photo-lead relative' : 'relative'} key={alt}><Image src={src} alt={alt} fill sizes={index === 0 ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw'} className="object-cover" /></div>)}</div><p className="notice mt-6">Image credits and final gallery captions are placeholders pending confirmation of the approved media library.</p></section></>; }
+const images = [
+  ['Hotel bungalow and poolside lounge at dusk', '/images/hero5.jpg'],
+  ['Breakfast plate served at the hotel restaurant', '/images/breakfast.jpg'],
+  ['Open-air beachfront restaurant on Gili Trawangan', '/images/images3.jpg'],
+  ['Freshly grilled prawns served with island sides', '/images/food_banner.jpg'],
+  ['Tropical cocktail by the ocean', '/images/cocktail.jpg'],
+  ['Hotel pool beside tropical bungalows', '/images/main_slider5.jpg'],
+  ['Restaurant dining area at the hotel', '/images/restofaci.jpg'],
+  ['Warmly lit spa treatment room with natural stone finishes', '/images/main_slider6.jpg']
+] as const;
+
+export default function Gallery() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="Moments in Paradise"
+        title="The island, in its own light."
+        description="A visual preview of the beachfront atmosphere, architecture, dining, facilities, and slow moments expressed in the HU'U design concept."
+      />
+      <section className="content-wrap">
+        <div className="photo-grid">
+          {images.map(([alt, src], index) => (
+            <div className={index === 0 ? 'photo-lead relative' : 'relative'} key={alt}>
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes={index === 0 ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw'}
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+        <p className="notice mt-6">Image credits and final gallery captions are placeholders pending confirmation of the approved media library.</p>
+      </section>
+    </>
+  );
+}

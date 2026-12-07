@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const slides = [
-  { src: '/images/main_slider1.jpg', alt: 'Teras kamar Hu’u dengan detail kayu dan atap alang-alang' },
-  { src: '/images/main_slider2.jpg', alt: 'Restoran tepi pantai Hu’u dengan suasana santai' },
-  { src: '/images/main_slider3.jpg', alt: 'Pemandangan area hotel, kolam renang, dan kamar' },
-  { src: '/images/main_slider4.jpg', alt: 'Suasana hotel dan kolam renang saat senja' },
-  { src: '/images/main_slider5.jpg', alt: 'Kolam renang hotel dengan area bersantai di tepi kolam' },
-  { src: '/images/main_slider6.jpg', alt: 'Interior kamar mandi dengan sentuhan alami' }
+  { src: '/images/hero1.jpg', alt: 'Teras kamar Hu’u dengan detail kayu dan atap alang-alang' },
+  { src: '/images/hero2.jpg', alt: 'Restoran tepi pantai Hu’u dengan suasana santai' },
+  { src: '/images/hero3.jpg', alt: 'Pemandangan area hotel, kolam renang, dan kamar' },
+  { src: '/images/hero4.jpg', alt: 'Suasana hotel dan kolam renang saat senja' },
+  { src: '/images/hero5.jpg', alt: 'Kolam renang hotel dengan area bersantai di tepi kolam' },
+  { src: '/images/hero6.jpg', alt: 'Interior kamar mandi dengan sentuhan alami' }
 ];
 
 type SlideDirection = 'next' | 'previous';
@@ -79,8 +79,8 @@ export default function HomeHeroSlider() {
       <div className="home-hero__content">
         <div className="home-hero__copy">
           <span className="home-eyebrow">Gili Trawangan, Lombok, Indonesia</span>
-          <h1>Place When U Can See Sunrise and Sunset in the Same Place</h1>
-          <p>An intimate bamboo and natural wood sanctuary on the shores of Gili Trawangan—where morning light rises over the sea and evening dusk settles on the same quiet sand.</p>
+          <h1>See the Sunrise and Sunset from One Serene Shore</h1>
+          <p>An intimate, wood-accented sanctuary on the shores of Gili Trawangan, where morning light rises over the sea and evening calm settles on the sand.</p>
         </div>
         <div className="home-hero__actions">
           <Link className="home-button home-button--accent" href="/rooms">Explore Rooms</Link>

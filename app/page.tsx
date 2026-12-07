@@ -9,8 +9,8 @@ const photos = {
   sunrise: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=88',
   sunset: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=88',
   turtle: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1400&q=88',
-  premium: '/images/premium.jpg',
-  deluxe: '/images/deluxe.jpg'
+  superior: '/images/deluxe.jpg',
+  deluxe: '/images/premium.jpg'
 };
 
 function HomeImage({ src, alt, sizes, priority = false }: { src: string; alt: string; sizes: string; priority?: boolean }) {
@@ -26,13 +26,13 @@ export default function Home() {
         <div className="home-container home-split">
           <div className="home-copy">
             <span className="home-eyebrow home-eyebrow--muted">Welcome to Hu&apos;u</span>
-            <h2>Barefoot Island Calm Shaped by Bamboo &amp; Ocean Breeze</h2>
-            <p>Nestled on the tranquil beachfront of Gili Trawangan, Hu&apos;u Beach Front Hotel is crafted from warm Indonesian wood, woven bamboo, and sunlit open spaces that invite the sea breeze indoors.</p>
+            <h2>Barefoot Island Calm, Framed by Natural Wood and Ocean Breezes</h2>
+            <p>Nestled on the tranquil beachfront of Gili Trawangan, Hu&apos;u Beach Front Hotel pairs warm Indonesian wood finishes with sunlit open spaces that invite the sea breeze indoors.</p>
             <p>Here, time slows to the rhythm of the tide—offering unhurried hospitality, direct reef access, and uninterrupted views from dawn until dusk.</p>
             <Link className="home-text-link" href="/about-us">Read Our Story <span aria-hidden="true">→</span></Link>
           </div>
           <div className="home-photo home-photo--welcome">
-            <HomeImage src={"/images/bamboo.jpg"} alt="Open-air bamboo beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />
+            <HomeImage src={"/images/bamboo.jpg"} alt="Open-air beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />
           </div>
         </div>
       </section>
@@ -41,7 +41,7 @@ export default function Home() {
         <div className="home-container">
           <div className="home-section-heading">
             <span className="home-eyebrow home-eyebrow--muted">A Rare Island Vantage</span>
-            <h2>Sunrise &amp; Sunset in the Same Place</h2>
+            <h2>Sunrise &amp; Sunset at the Same Place</h2>
             <p>Few places let you greet first light over the eastern horizon and watch the evening sun sink into the sea without leaving your beachfront lounger.</p>
           </div>
           <div className="home-experience-grid">
@@ -62,7 +62,7 @@ export default function Home() {
               <div className="home-card-copy">
                 <span className="home-eyebrow home-eyebrow--muted">Evening Glow</span>
                 <h3>Amber Dusk from the Very Same Shore</h3>
-                <p>As afternoon breezes cool, gather by the water&apos;s edge to watch the sky turn deep bamboo gold.</p>
+                <p>As afternoon breezes cool, gather by the water&apos;s edge and watch the sky glow with warm amber light.</p>
               </div>
             </article>
           </div>
@@ -76,9 +76,8 @@ export default function Home() {
           </div>
           <div className="home-copy">
             <span className="home-eyebrow home-eyebrow--light">Marine Sanctuary</span>
-            <h2>Swim Beside Sea Turtles at Turtle Point</h2>
+            <h2>Swim Beside Sea Turtles at Turtle Shore</h2>
             <p>Just steps from our beachfront lies Turtle Point—one of Gili Trawangan&apos;s most cherished reef sanctuaries. Slip into calm, translucent waters straight from the sand to snorkel alongside wild green and hawksbill sea turtles.</p>
-            <Link className="home-button home-button--accent" href="/location">Explore Turtle Point</Link>
           </div>
         </div>
       </section>
@@ -89,41 +88,39 @@ export default function Home() {
             <div>
               <span className="home-eyebrow home-eyebrow--muted">Accommodations</span>
               <h2>Our Rooms</h2>
-              <p>Two thoughtful sanctuaries designed with natural bamboo, warm teakwood, and serene island proportions.</p>
+              <p>Two thoughtful sanctuaries featuring natural wood, warm teak, and the relaxed proportions of island living.</p>
             </div>
             <Link className="home-text-link" href="/rooms">Compare All Rooms <span aria-hidden="true">→</span></Link>
           </div>
           <div className="home-room-grid">
             <article className="home-room-card">
               <div className="home-photo home-photo--room">
-                <HomeImage src={photos.premium} alt="Premium Room with vaulted bamboo ceiling and ocean-breeze terrace" sizes="(max-width: 768px) 100vw, 50vw" />
+                <HomeImage src={photos.superior} alt="Superior Room with a private terrace along the garden walkway" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="home-card-copy">
-                <span className="home-eyebrow home-eyebrow--muted">Oceanfront Sanctuary</span>
-                <h3>Premium Room</h3>
-                <p>Expansive bamboo-crafted quarters with warm wood finishes, private terrace seating, and effortless access to the beach.</p>
+                <h3>Superior Room</h3>
+                <p>Spacious rooms with warm wood finishes, private terrace seating, and easy access to the beach.</p>
               </div>
               <div className="home-room-actions">
                 <Link className="home-button home-button--solid" href="/rooms">View Details</Link>
                 <div className="booking-action-group">
-                  <Link className="home-button home-button--dark-outline" href="/book-now"><CalendarIcon />Book Now</Link>
+                  <Link className="home-button home-button--dark-outline" href="/book-now?room=superior"><CalendarIcon />Book Now</Link>
                   <WhatsAppButton className="home-button home-button--whatsapp" />
                 </div>
               </div>
             </article>
             <article className="home-room-card">
               <div className="home-photo home-photo--room">
-                <HomeImage src={photos.deluxe} alt="Deluxe Room with natural wood details and tropical garden view" sizes="(max-width: 768px) 100vw, 50vw" />
+                <HomeImage src={photos.deluxe} alt="Deluxe Room with a large bed and warm natural-wood details" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="home-card-copy">
-                <span className="home-eyebrow home-eyebrow--muted">Garden &amp; Breeze Retreat</span>
                 <h3>Deluxe Room</h3>
                 <p>Peaceful tropical hideaway framed by lush island greenery, woven rattan accents, and calm natural textures.</p>
               </div>
               <div className="home-room-actions">
                 <Link className="home-button home-button--solid" href="/rooms">View Details</Link>
                 <div className="booking-action-group">
-                  <Link className="home-button home-button--dark-outline" href="/book-now"><CalendarIcon />Book Now</Link>
+                  <Link className="home-button home-button--dark-outline" href="/book-now?room=deluxe"><CalendarIcon />Book Now</Link>
                   <WhatsAppButton className="home-button home-button--whatsapp" />
                 </div>
               </div>

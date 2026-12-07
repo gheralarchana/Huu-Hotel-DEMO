@@ -5,24 +5,19 @@ import styles from './restaurant.module.css';
 
 const categories = {
   Food: [
-    { name: 'Fresh catch of the day', description: 'Grilled with island herbs and a seasonal side.' },
-    { name: 'Tropical garden bowl', description: 'Colourful greens, local produce, and a bright house dressing.' },
-    { name: 'Island breakfast plate', description: 'A relaxed start with fruit and breakfast favourites.' }
+    { name: 'Grilled catch of the day', description: 'Local fish with island herbs and a seasonal side.' },
+    { name: 'Tropical garden bowl', description: 'Fresh greens, local produce, and a bright house dressing.' },
+    { name: 'Island prawn platter', description: 'Grilled prawns served with fresh lime and island sides.' }
   ],
   Drinks: [
-    { name: 'Fresh island juice', description: 'A refreshing selection inspired by seasonal fruit.' },
-    { name: 'Young coconut', description: 'A simple island classic, served chilled.' },
+    { name: 'Fresh island juice', description: 'Seasonal fruit blended fresh and served chilled.' },
+    { name: 'Young coconut', description: 'A refreshing island classic, served straight from the shell.' },
     { name: 'Coffee & tea', description: 'A comforting cup to enjoy at any time of day.' }
   ],
-  Cocktails: [
-    { name: 'Sunset citrus spritz', description: 'Bright citrus notes for golden-hour sipping.' },
-    { name: 'Island spice cooler', description: 'Aromatic spice balanced with a refreshing finish.' },
-    { name: 'Tropical garden fizz', description: 'A vibrant, alcohol-free island-inspired refresher.' }
-  ],
-  Desserts: [
-    { name: 'Coconut panna cotta', description: 'A silky coconut dessert with seasonal fruit.' },
-    { name: 'Island fruit sorbet', description: 'A cool, bright finish inspired by tropical fruit.' },
-    { name: 'Seasonal fruit plate', description: 'A light selection of fresh island fruit.' }
+  'Breakfast Plate': [
+    { name: 'Hu’u island breakfast', description: 'Eggs, toast, and a selection of seasonal breakfast sides.' },
+    { name: 'Tropical fruit plate', description: 'Fresh-cut island fruit, prepared daily.' },
+    { name: 'Sunrise pancakes', description: 'Soft pancakes served with fruit and a touch of honey.' }
   ]
 };
 

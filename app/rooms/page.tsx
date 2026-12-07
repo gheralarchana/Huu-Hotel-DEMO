@@ -15,22 +15,22 @@ type Room = {
 
 const rooms: Room[] = [
   {
-    id: 'premium',
-    category: 'Category 01',
-    name: 'Premium Room',
-    image: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=88',
-    imageAlt: 'Airy tropical room with natural wood details',
-    description: 'Our signature beachfront-oriented sanctuary features handcrafted bamboo architecture, natural wood furnishings, and an airy private terrace designed for unhurried island mornings.',
-    amenities: ['Private terrace', 'Air conditioning', 'En-suite bath', 'Complimentary Wi-Fi']
+    id: 'superior',
+    category: ' ',
+    name: 'Superior Room',
+    image: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1600&q=88',
+    imageAlt: 'Tropical room framed by a lush garden',
+    description: 'Our signature beachfront sanctuary pairs handcrafted timber details with natural wood furnishings and an airy private terrace for unhurried island mornings.',
+    amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
   },
   {
     id: 'deluxe',
-    category: 'Category 02',
+    category: ' ',
     name: 'Deluxe Room',
-    image: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1600&q=88',
-    imageAlt: 'Tropical room framed by a lush garden',
+    image: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=88',
+    imageAlt: 'Airy tropical room with natural wood details',
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
-    amenities: ['Garden seating', 'Air conditioning', 'En-suite bath', 'Complimentary Wi-Fi']
+    amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
   }
 ];
 
@@ -48,9 +48,7 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
         </div>
         <dl className="room-specs">
           <div><dt>Room size</dt><dd>Available on request</dd></div>
-          <div><dt>Occupancy</dt><dd>Please inquire</dd></div>
           <div><dt>Bed type</dt><dd>Please inquire</dd></div>
-          <div><dt>Rate</dt><dd>Upon inquiry</dd></div>
         </dl>
         <div className="room-amenities">
           <div className="room-amenities__heading">
@@ -62,7 +60,6 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
           </ul>
         </div>
         <div className="room-card__actions">
-          <Link className="room-button room-button--outline" href={`/room-detail?room=${room.id}`}>View Details</Link>
           <div className="booking-action-group">
             <Link className="room-button room-button--solid" href={`/book-now?room=${room.id}`}><CalendarIcon />Book Now</Link>
             <WhatsAppButton className="room-button room-button--whatsapp" />

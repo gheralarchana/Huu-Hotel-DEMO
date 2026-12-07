@@ -4,7 +4,7 @@ import MenuTabs from './MenuTabs';
 import styles from './restaurant.module.css';
 
 const photos = {
-  hero: '/images/resto_main.jpg',
+  hero: '/images/resto1.jpg',
   dining: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88',
   shore: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',
   pavilion: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=88',
@@ -16,13 +16,13 @@ const moments = [
   {
     title: 'Beachfront dining',
     description: 'Settle in by the shore and enjoy the ocean breeze with every meal.',
-    image: photos.shore,
+    image: "/images/main_slider2.jpg",
     alt: 'Turquoise ocean and soft white sand along a tropical shoreline'
   },
   {
     title: 'A tropical setting',
     description: 'Relax in an open, welcoming space inspired by island living.',
-    image: photos.pavilion,
+    image: "/images/tropicalsetting.jpg",
     alt: 'Warmly lit open-air restaurant with natural textures'
   },
   {
@@ -60,7 +60,7 @@ export default function Dining() {
       <section className={styles.intro}>
         <div className={`${styles.container} ${styles.introGrid}`}>
           <div className={styles.introPhoto}>
-            <Image src={"/images/food_dining.jpg"} alt="Island-inspired food served in a relaxed dining setting" fill sizes="(max-width: 900px) 100vw, 55vw" className={styles.coverImage} />
+            <Image src={"/images/food_banner.jpg"} alt="Island-inspired food served in a relaxed dining setting" fill sizes="(max-width: 900px) 100vw, 55vw" className={styles.coverImage} />
           </div>
           <div className={styles.introCopy}>
             <span className={styles.eyebrowMuted}>Hu&apos;u Kitchen &amp; Shore</span>
@@ -93,45 +93,40 @@ export default function Dining() {
         </div>
       </section>
 
-      <section className={styles.gallery}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeading}>
-            <span className={styles.eyebrowMuted}>A little inspiration</span>
-            <h2>Made to be savoured</h2>
-          </div>
-          <div className={styles.galleryGrid}>
-            {gallery.map(item => (
-              <figure className={styles.galleryItem} key={item.title}>
-                <div className={styles.galleryPhoto}>
-                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 50vw" className={styles.coverImage} />
-                </div>
-                <figcaption>{item.title}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section id="menu" className={styles.menuSection}>
         <div className={`${styles.container} ${styles.menuInner}`}>
           <div className={styles.menuHeading}>
             <span className={styles.eyebrowMuted}>Seasonal offerings</span>
             <h2>A preview of our menu</h2>
-            <p>Explore a few ideas from the kitchen and bar. Final dishes, ingredients, and availability are subject to confirmation.</p>
+            <p>Browse a few sample dishes and drinks from the kitchen. Final menu items and availability are subject to confirmation.</p>
           </div>
-          <MenuTabs />
-          <p className={styles.menuNote}>For the latest menu and today&apos;s selections, please get in touch with our team.</p>
-        </div>
-      </section>
-
-      <section className={styles.feature}>
-        <Image src={photos.dinner} alt="A table set for a relaxed dinner" fill sizes="100vw" className={styles.featureImage} />
-        <div className={styles.featureShade} />
-        <div className={`${styles.container} ${styles.featureContent}`}>
-          <span className={styles.eyebrow}>From morning to sunset</span>
-          <h2>Where every moment feels special</h2>
-          <p>Come together over a leisurely breakfast or linger into the evening by the water.</p>
-          <a className="home-button home-button--outline" href="#reserve">Plan a visit</a>
+          <div className={styles.menuShowcase}>
+            <div className={styles.menu}>
+              <aside className={styles.specialOffer} aria-label="Today's special offer">
+                <span className={styles.specialOfferLabel}>Today&apos;s special offer</span>
+                <h3>Island Catch Set</h3>
+                <p>Grilled catch of the day, seasonal sides, and a refreshing island juice.</p>
+                <span className={styles.specialOfferNote}>Sample offer — ask our team for today&apos;s availability.</span>
+              </aside>
+              <MenuTabs />
+            </div>
+            <div className={styles.menuGallery} aria-label="Sample menu dishes">
+              <figure className={`${styles.menuPhoto} ${styles.menuPhotoMain}`}>
+                <Image src="/images/food_banner.jpg" alt="Grilled prawns served with island sides" fill sizes="(max-width: 900px) 100vw, 28vw" className={styles.coverImage} />
+                <figcaption className={styles.menuPhotoCaption}>Island prawn platter</figcaption>
+              </figure>
+              <figure className={styles.menuPhoto}>
+                <Image src="/images/food_dining.jpg" alt="Creamy pasta served with toasted bread" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
+                <figcaption className={styles.menuPhotoCaption}>Kitchen favourites</figcaption>
+              </figure>
+              <figure className={styles.menuPhoto}>
+                <Image src="/images/breakfast.jpg" alt="Breakfast plate with eggs, toast, and fresh sides" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
+                <figcaption className={styles.menuPhotoCaption}>Breakfast plate</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p className={styles.menuNote}>Menu items and today&apos;s offer are sample content. Please contact our team for the confirmed menu.</p>
         </div>
       </section>
 

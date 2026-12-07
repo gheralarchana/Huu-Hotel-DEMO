@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-type RoomId = 'premium' | 'deluxe';
+type RoomId = 'superior' | 'deluxe';
 
 type RoomDetails = {
   id: RoomId;
@@ -14,29 +14,29 @@ type RoomDetails = {
 };
 
 const rooms: Record<RoomId, RoomDetails> = {
-  premium: {
-    id: 'premium',
-    name: 'Premium Room',
-    setting: 'Oceanfront Sanctuary',
-    description: 'Our signature bamboo-crafted sanctuary features natural wood finishes, crisp cream linens, and an open terrace for enjoying Gili Trawangan’s sea breeze.',
+  superior: {
+    id: 'superior',
+    name: 'Superior Room',
+    setting: ' ',
+    description: 'Our signature sanctuary features warm natural wood finishes, crisp cream linens, and an open terrace for enjoying Gili Trawangan’s sea breeze.',
     view: 'Ocean breeze',
     images: [
-      { src: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=88', alt: 'Tropical room inspiration with natural wood details' },
-      { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Tropical beachfront and ocean' },
-      { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Open tropical hotel interior' }
+      { src: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1600&q=88', alt: 'Tropical room inspiration framed by lush greenery' },
+      { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Warm open-air tropical interior' },
+      { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Gili Trawangan beach and ocean' }
     ],
     amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
   },
   deluxe: {
     id: 'deluxe',
     name: 'Deluxe Room',
-    setting: 'Garden & Breeze Retreat',
+    setting: ' ',
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
     view: 'Tropical garden',
     images: [
-      { src: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1600&q=88', alt: 'Tropical room inspiration framed by lush greenery' },
-      { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Warm open-air tropical interior' },
-      { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Gili Trawangan beach and ocean' }
+      { src: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=88', alt: 'Tropical room inspiration with natural wood details' },
+      { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Tropical beachfront and ocean' },
+      { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Open tropical hotel interior' }
     ],
     amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
   }
@@ -48,7 +48,7 @@ function RoomImage({ src, alt, sizes }: { src: string; alt: string; sizes: strin
 
 export default async function RoomDetail({ searchParams }: { searchParams: Promise<{ room?: string | string[] }> }) {
   const params = await searchParams;
-  const roomId: RoomId = params.room === 'deluxe' ? 'deluxe' : 'premium';
+  const roomId: RoomId = params.room === 'deluxe' ? 'deluxe' : 'superior';
   const room = rooms[roomId];
 
   return (

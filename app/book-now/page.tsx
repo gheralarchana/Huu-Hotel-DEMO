@@ -2,7 +2,11 @@ import { BookingForm } from '@/components/BookingForm';
 
 export default async function BookNow({ searchParams }: { searchParams: Promise<{ room?: string | string[] }> }) {
   const params = await searchParams;
-  const roomType = params.room === 'premium' || params.room === 'deluxe' ? params.room : 'all';
+  const roomType = params.room === 'superior' || params.room === 'deluxe'
+    ? params.room
+    : params.room === 'premium'
+      ? 'superior'
+      : 'all';
 
   return (
     <div className="booking-page">
