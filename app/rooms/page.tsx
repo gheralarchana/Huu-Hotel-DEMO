@@ -18,8 +18,8 @@ const rooms: Room[] = [
     id: 'superior',
     category: ' ',
     name: 'Superior Room',
-    image: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1600&q=88',
-    imageAlt: 'Tropical room framed by a lush garden',
+    image: '/images/superior.jpeg',
+    imageAlt: 'Superior room and hotel pool courtyard',
     description: 'Our signature beachfront sanctuary pairs handcrafted timber details with natural wood furnishings and an airy private terrace for unhurried island mornings.',
     amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
   },
@@ -27,8 +27,8 @@ const rooms: Room[] = [
     id: 'deluxe',
     category: ' ',
     name: 'Deluxe Room',
-    image: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=88',
-    imageAlt: 'Airy tropical room with natural wood details',
+    image: '/images/deluxe.jpeg',
+    imageAlt: 'Deluxe room with a king bed and balcony',
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
     amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
   }

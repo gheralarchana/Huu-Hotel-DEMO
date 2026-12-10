@@ -7,32 +7,38 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './LimitedOfferPopup.module.css';
 
 const popupPageViews = [1, 3, 5];
+const pageViewsStorageKey = 'huu-limited-offer-page-views';
 
 export function LimitedOfferPopup() {
   const pathname = usePathname();
   const lastPathname = useRef<string | null>(null);
-  const [pageViews, setPageViews] = useState(0);
-  const [shownCount, setShownCount] = useState(0);
+  const [pageViews, setPageViews] = useState<number | null>(() => {
+    if (typeof window === 'undefined') return null;
+
+    const savedPageViews = Number(window.localStorage.getItem(pageViewsStorageKey));
+    return Number.isInteger(savedPageViews) && savedPageViews >= 0 ? savedPageViews : 0;
+  });
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (!pathname || lastPathname.current === pathname) return;
+    if (!pathname || pageViews === null || lastPathname.current === pathname) return;
 
     lastPathname.current = pathname;
-    setPageViews((count) => count + 1);
-  }, [pathname]);
+    const nextPageViews = pageViews + 1;
+    window.localStorage.setItem(pageViewsStorageKey, String(nextPageViews));
+    setPageViews(nextPageViews);
+  }, [pageViews, pathname]);
 
   useEffect(() => {
-    if (isOpen || shownCount >= popupPageViews.length || !popupPageViews.includes(pageViews)) return;
+    if (isOpen || pageViews === null || !popupPageViews.includes(pageViews)) return;
 
     const delay = pageViews === 1 ? 4500 : 1200;
     const timeout = window.setTimeout(() => {
       setIsOpen(true);
-      setShownCount((count) => count + 1);
     }, delay);
 
     return () => window.clearTimeout(timeout);
-  }, [isOpen, pageViews, shownCount]);
+  }, [isOpen, pageViews]);
 
   useEffect(() => {
     if (!isOpen) return;

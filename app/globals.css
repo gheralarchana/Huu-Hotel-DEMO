@@ -52,6 +52,7 @@
 @media(max-width:1000px){.room-detail-layout{grid-template-columns:1fr;gap:28px}.room-detail-gallery__main{height:440px}}
 @media(max-width:900px){.room-detail-section{padding:56px 0}.room-detail-context__inner{align-items:flex-start;flex-direction:column}.room-detail-gallery__main{height:400px}body:has(.room-detail-page) .site-footer__grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.room-detail-context{padding:16px 0}.room-switcher{width:100%}.room-switcher a{flex:1;justify-content:center;padding-inline:8px;font-size:9px}.room-detail-section{padding:36px 0}.room-detail-layout{gap:20px}.room-detail-gallery{gap:10px}.room-detail-gallery__main{height:280px}.room-detail-gallery__secondary{gap:10px}.room-detail-gallery__thumb{height:120px}.room-detail-card{gap:22px;padding:24px 20px}.room-detail-specs{gap:16px 10px}.room-detail-amenities ul{grid-template-columns:1fr 1fr}body:has(.room-detail-page) .site-footer__grid{grid-template-columns:1fr}}
+.room-detail-amenities h3{margin:18px 0 12px;color:var(--home-ink);font-family:var(--font-jakarta),sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 
 .site-header__inner{gap:clamp(12px,1.5vw,24px)}
 .site-brand,.site-actions{flex-shrink:0}

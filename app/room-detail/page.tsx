@@ -11,7 +11,35 @@ type RoomDetails = {
   view: string;
   images: readonly { src: string; alt: string }[];
   amenities: readonly string[];
+  bathroomAmenities: readonly string[];
 };
+
+const sharedRoomAmenities = [
+  'Free Wi-Fi',
+  'Family rooms',
+  'Non-smoking rooms',
+  'Electric kettle',
+  'Tea/coffee',
+  'Brown/white sugar',
+  'Creamer',
+  'Refill fresh mineral water',
+  'Safety box',
+  'Mini bar',
+  'Clothes rack',
+  'Mirror'
+];
+
+const sharedBathroomAmenities = [
+  'Toilet paper',
+  'Towels',
+  'Shower',
+  'Toilet',
+  'Hair dryer',
+  'Body soap',
+  'Hand soap',
+  'Toothbrush',
+  'Comb'
+];
 
 const rooms: Record<RoomId, RoomDetails> = {
   superior: {
@@ -25,7 +53,8 @@ const rooms: Record<RoomId, RoomDetails> = {
       { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Warm open-air tropical interior' },
       { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Gili Trawangan beach and ocean' }
     ],
-    amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
+    amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping', ...sharedRoomAmenities],
+    bathroomAmenities: sharedBathroomAmenities
   },
   deluxe: {
     id: 'deluxe',
@@ -38,7 +67,8 @@ const rooms: Record<RoomId, RoomDetails> = {
       { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Tropical beachfront and ocean' },
       { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Open tropical hotel interior' }
     ],
-    amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
+    amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping', ...sharedRoomAmenities],
+    bathroomAmenities: sharedBathroomAmenities
   }
 };
 
@@ -101,9 +131,13 @@ export default async function RoomDetail({ searchParams }: { searchParams: Promi
             </dl>
 
             <div className="room-detail-amenities">
-              <h2>Concept amenities</h2>
+              <h2>Room amenities</h2>
               <ul>
                 {room.amenities.map(amenity => <li key={amenity}><span aria-hidden="true">✓</span>{amenity}</li>)}
+              </ul>
+              <h3>Private Bathroom</h3>
+              <ul>
+                {room.bathroomAmenities.map(amenity => <li key={amenity}><span aria-hidden="true">✓</span>{amenity}</li>)}
               </ul>
               <p>Room photos and amenity details are illustrative; please confirm final inclusions with the hotel.</p>
             </div>
