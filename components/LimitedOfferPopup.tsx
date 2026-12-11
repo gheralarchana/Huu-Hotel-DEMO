@@ -6,12 +6,12 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import styles from './LimitedOfferPopup.module.css';
 
-const popupPageViews = [1, 3, 5];
 const pageViewsStorageKey = 'huu-limited-offer-page-views';
 
 export function LimitedOfferPopup() {
   const pathname = usePathname();
   const lastPathname = useRef<string | null>(null);
+  const lastShownPageView = useRef<number | null>(null);
   const [pageViews, setPageViews] = useState<number | null>(() => {
     if (typeof window === 'undefined') return null;
 
@@ -30,10 +30,11 @@ export function LimitedOfferPopup() {
   }, [pageViews, pathname]);
 
   useEffect(() => {
-    if (isOpen || pageViews === null || !popupPageViews.includes(pageViews)) return;
+    if (isOpen || pageViews === null || pageViews % 2 === 0 || lastShownPageView.current === pageViews) return;
 
     const delay = pageViews === 1 ? 4500 : 1200;
     const timeout = window.setTimeout(() => {
+      lastShownPageView.current = pageViews;
       setIsOpen(true);
     }, delay);
 
