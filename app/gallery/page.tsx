@@ -1,41 +1,57 @@
-import Image from 'next/image';
-import { PageIntro } from '@/components/PageIntro';
+'use client';
 
-const images = [
-  ['Hotel bungalow and poolside lounge at dusk', '/images/hero5.jpg'],
-  ['Breakfast plate served at the hotel restaurant', '/images/breakfast.jpg'],
-  ['Open-air beachfront restaurant on Gili Trawangan', '/images/images3.jpg'],
-  ['Freshly grilled prawns served with island sides', '/images/food_banner.jpg'],
-  ['Tropical cocktail by the ocean', '/images/cocktail.jpg'],
-  ['Hotel pool beside tropical bungalows', '/images/main_slider5.jpg'],
-  ['Restaurant dining area at the hotel', '/images/restofaci.jpg'],
-  ['Warmly lit spa treatment room with natural stone finishes', '/images/main_slider6.jpg']
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { PageIntro } from '@/components/PageIntro';
+import { siteAssets } from '@/lib/site-assets';
+
+const captions = [
+  'Hotel corridor placeholder', 'Restaurant atmosphere placeholder', 'Pool courtyard placeholder',
+  'Afternoon hotel atmosphere', 'Pool lounge placeholder', 'Room interior placeholder',
+  'Island view placeholder', 'Beachfront view placeholder', 'Aerial hotel view placeholder',
+  'Poolside view placeholder', 'Swimming pool placeholder', 'Hotel interior placeholder'
 ] as const;
 
 export default function Gallery() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveIndex(null);
+      if (event.key === 'ArrowLeft') setActiveIndex(index => index === null ? null : (index - 1 + siteAssets.gallery.length) % siteAssets.gallery.length);
+      if (event.key === 'ArrowRight') setActiveIndex(index => index === null ? null : (index + 1) % siteAssets.gallery.length);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', onKeyDown); };
+  }, [activeIndex]);
+
   return (
     <>
-      <PageIntro
-        eyebrow="Moments in Paradise"
-        title="The island, in its own light."
-        description="A visual preview of the beachfront atmosphere, architecture, dining, facilities, and slow moments expressed in the HU'U design concept."
-      />
+      <PageIntro eyebrow="Hotel Gallery" title="A view of island life." description="A configurable photo library for the hotel’s approved beachfront, room, dining, and facility imagery." />
       <section className="content-wrap">
-        <div className="photo-grid">
-          {images.map(([alt, src], index) => (
-            <div className={index === 0 ? 'photo-lead relative' : 'relative'} key={alt}>
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes={index === 0 ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw'}
-                className="object-cover"
-              />
-            </div>
+        <div className="gallery-grid">
+          {siteAssets.gallery.map((src, index) => (
+            <button type="button" className="gallery-grid__item" key={src} onClick={() => setActiveIndex(index)} aria-label={`Open photograph: ${captions[index]}`}>
+              <Image src={src} alt={captions[index]} fill sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, 25vw" className="object-cover" />
+            </button>
           ))}
         </div>
-        <p className="notice mt-6">Image credits and final gallery captions are placeholders pending confirmation of the approved media library.</p>
       </section>
+      {activeIndex !== null && (
+        <div className="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Hotel photograph viewer">
+          <button type="button" className="gallery-lightbox__backdrop" aria-label="Close photograph viewer" onClick={() => setActiveIndex(null)} />
+          <button type="button" className="gallery-lightbox__close" aria-label="Close" onClick={() => setActiveIndex(null)}>×</button>
+          <button type="button" className="gallery-lightbox__nav gallery-lightbox__prev" aria-label="Previous photograph" onClick={() => setActiveIndex((activeIndex - 1 + siteAssets.gallery.length) % siteAssets.gallery.length)}>←</button>
+          <div className="gallery-lightbox__image">
+            <Image src={siteAssets.gallery[activeIndex]} alt={captions[activeIndex]} fill sizes="100vw" className="object-contain" priority />
+          </div>
+          <button type="button" className="gallery-lightbox__nav gallery-lightbox__next" aria-label="Next photograph" onClick={() => setActiveIndex((activeIndex + 1) % siteAssets.gallery.length)}>→</button>
+          <p className="gallery-lightbox__caption">{captions[activeIndex]} · {activeIndex + 1} / {siteAssets.gallery.length}</p>
+        </div>
+      )}
     </>
   );
 }

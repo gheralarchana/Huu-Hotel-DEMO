@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { siteAssets } from '@/lib/site-assets';
 
 type RoomId = 'superior' | 'deluxe';
 
@@ -31,14 +32,16 @@ const sharedRoomAmenities = [
 
 const sharedBathroomAmenities = [
   'Toilet paper',
-  'Towels',
+  'Bath towels',
   'Shower',
   'Toilet',
   'Hair dryer',
   'Body soap',
+  'Body soap',
+  'Shampoo',
   'Hand soap',
   'Toothbrush',
-  'Comb'
+  'Combs'
 ];
 
 const rooms: Record<RoomId, RoomDetails> = {
@@ -49,9 +52,9 @@ const rooms: Record<RoomId, RoomDetails> = {
     description: 'Our signature sanctuary features warm natural wood finishes, crisp cream linens, and an open terrace for enjoying Gili Trawangan’s sea breeze.',
     view: 'Ocean breeze',
     images: [
-      { src: 'https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&fit=crop&w=1600&q=88', alt: 'Tropical room inspiration framed by lush greenery' },
-      { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Warm open-air tropical interior' },
-      { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Gili Trawangan beach and ocean' }
+      { src: siteAssets.rooms.superiorCorridor, alt: 'Superior room corridor' },
+      { src: siteAssets.rooms.superiorBedroom, alt: 'Superior room bed and bedroom interior' },
+      { src: siteAssets.rooms.superiorBedroom, alt: 'Alternate Superior room view' }
     ],
     amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping', ...sharedRoomAmenities],
     bathroomAmenities: sharedBathroomAmenities
@@ -63,9 +66,9 @@ const rooms: Record<RoomId, RoomDetails> = {
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
     view: 'Tropical garden',
     images: [
-      { src: 'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?auto=format&fit=crop&w=1600&q=88', alt: 'Tropical room inspiration with natural wood details' },
-      { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=88', alt: 'Tropical beachfront and ocean' },
-      { src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=88', alt: 'Open tropical hotel interior' }
+      { src: siteAssets.rooms.deluxePool, alt: 'Swimming pool for the Deluxe room experience' },
+      { src: siteAssets.rooms.deluxeBedroom, alt: 'Deluxe bedroom viewed from a different angle' },
+      { src: siteAssets.rooms.deluxeBedroom, alt: 'Alternate Deluxe bedroom view' }
     ],
     amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping', ...sharedRoomAmenities],
     bathroomAmenities: sharedBathroomAmenities
@@ -124,9 +127,9 @@ export default async function RoomDetail({ searchParams }: { searchParams: Promi
             </div>
 
             <dl className="room-detail-specs">
-              <div><dt>Room size</dt><dd>Available on request</dd></div>
-              <div><dt>Occupancy</dt><dd>Please inquire</dd></div>
-              <div><dt>Bed setup</dt><dd>Please inquire</dd></div>
+              <div><dt>Room size</dt><dd>24 Square Meters</dd></div>
+              <div><dt>Occupancy</dt><dd>Family-friendly</dd></div>
+              <div><dt>Bed setup</dt><dd>King Size Bed (180 cm x 200 cm)</dd></div>
               <div><dt>View</dt><dd>{room.view}</dd></div>
             </dl>
 

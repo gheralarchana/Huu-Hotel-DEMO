@@ -3,15 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { siteAssets } from '@/lib/site-assets';
 
-const slides = [
-  { src: '/images/hero1.jpg', alt: 'Teras kamar Hu’u dengan detail kayu dan atap alang-alang' },
-  { src: '/images/hero2.jpg', alt: 'Restoran tepi pantai Hu’u dengan suasana santai' },
-  { src: '/images/hero3.jpg', alt: 'Pemandangan area hotel, kolam renang, dan kamar' },
-  { src: '/images/hero4.jpg', alt: 'Suasana hotel dan kolam renang saat senja' },
-  { src: '/images/hero5.jpg', alt: 'Kolam renang hotel dengan area bersantai di tepi kolam' },
-  { src: '/images/hero6.jpg', alt: 'Interior kamar mandi dengan sentuhan alami' }
-];
+const slides = siteAssets.home.hero;
 
 type SlideDirection = 'next' | 'previous';
 
@@ -52,7 +46,7 @@ export default function HomeHeroSlider() {
         alt={slides[activeIndex].alt}
         fill
         sizes="100vw"
-        priority={activeIndex === 0}
+        loading={activeIndex === 0 ? 'eager' : 'lazy'}
         className={`home-image home-hero__image${previousIndex === null ? '' : ` home-hero__image--enter-${slideDirection}`}`}
       />
       {previousIndex !== null && (
@@ -83,10 +77,9 @@ export default function HomeHeroSlider() {
           <p>An intimate, wood-accented sanctuary on the shores of Gili Trawangan, where morning light rises over the sea and evening calm settles on the sand.</p>
         </div>
         <div className="home-hero__actions">
-          <Link className="home-button home-button--accent" href="/rooms">Explore Rooms</Link>
-          <Link className="home-button home-button--outline" href="/book-now">Book Your Stay</Link>
+          <Link className="home-button home-button--outline" href="/rooms">Explore Rooms</Link>
+          <Link className="home-button home-button--accent home-button--attention" href="/book-now">Book Your Stay</Link>
         </div>
-        <a className="home-scroll-link" href="#welcome">↓ <span>Scroll to discover</span></a>
       </div>
 
       <div className="home-slider-controls" aria-label="Kontrol slider">

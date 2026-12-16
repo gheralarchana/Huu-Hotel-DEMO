@@ -3,14 +3,15 @@ import Link from 'next/link';
 import HomeHeroSlider from '@/components/HomeHeroSlider';
 import { CalendarIcon } from '@/components/ActionIcons';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { siteAssets } from '@/lib/site-assets';
 
 const photos = {
-  welcome: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=88',
-  sunrise: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1400&q=88',
-  sunset: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=88',
-  turtle: 'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1400&q=88',
-  superior: '/images/deluxe.jpg',
-  deluxe: '/images/premium.jpg'
+  welcome: siteAssets.home.welcome,
+  sunrise: siteAssets.home.sunrise,
+  sunset: siteAssets.home.sunset,
+  turtle: siteAssets.home.turtle,
+  superior: siteAssets.home.superior,
+  deluxe: siteAssets.home.deluxe
 };
 
 function HomeImage({ src, alt, sizes, priority = false }: { src: string; alt: string; sizes: string; priority?: boolean }) {
@@ -29,7 +30,6 @@ export default function Home() {
             <h2>Barefoot Island Calm, Framed by Natural Wood and Ocean Breezes</h2>
             <p>Nestled on the tranquil beachfront of Gili Trawangan, Hu&apos;u Beach Front Hotel pairs warm Indonesian wood finishes with sunlit open spaces that invite the sea breeze indoors.</p>
             <p>Here, time slows to the rhythm of the tide—offering unhurried hospitality, direct reef access, and uninterrupted views from dawn until dusk.</p>
-            <Link className="home-text-link" href="/about-us">Read Our Story <span aria-hidden="true">→</span></Link>
           </div>
           <div className="home-photo home-photo--welcome">
             <HomeImage src={"/images/bamboo.jpg"} alt="Open-air beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />

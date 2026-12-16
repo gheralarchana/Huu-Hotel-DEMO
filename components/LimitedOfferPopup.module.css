@@ -116,6 +116,45 @@
   background: #302820;
 }
 
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.controls button {
+  min-width: 38px;
+  min-height: 38px;
+  border: 1px solid #d3c4b5;
+  border-radius: 50%;
+  background: #efe7d8;
+  color: #302820;
+  cursor: pointer;
+}
+
+.controls div {
+  display: flex;
+  gap: 7px;
+}
+
+.controls div button {
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  min-height: 8px;
+  padding: 0;
+  border: 0;
+  background: #d3c4b5;
+}
+
+.controls div .activeDot {
+  width: 22px;
+  border-radius: 8px;
+  background: #b68a50;
+}
+
 .close:focus-visible,
 .action:focus-visible,
 .backdrop:focus-visible {

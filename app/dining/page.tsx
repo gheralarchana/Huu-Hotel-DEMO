@@ -2,27 +2,25 @@ import Image from 'next/image';
 import Link from 'next/link';
 import MenuTabs from './MenuTabs';
 import styles from './restaurant.module.css';
+import { siteAssets } from '@/lib/site-assets';
 
 const photos = {
-  hero: '/images/resto1.jpg',
-  dining: 'https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88',
-  shore: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=88',
-  pavilion: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=88',
-  sunset: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=88',
-  dinner: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=88'
+  hero: siteAssets.dining.hero,
+  main: siteAssets.dining.main,
+  sunset: siteAssets.dining.goldenHour
 };
 
 const moments = [
   {
     title: 'Beachfront dining',
     description: 'Settle in by the shore and enjoy the ocean breeze with every meal.',
-    image: "/images/main_slider2.jpg",
+    image: siteAssets.dining.beachfront,
     alt: 'Turquoise ocean and soft white sand along a tropical shoreline'
   },
   {
     title: 'A tropical setting',
     description: 'Relax in an open, welcoming space inspired by island living.',
-    image: "/images/tropicalsetting.jpg",
+    image: siteAssets.dining.tropical,
     alt: 'Warmly lit open-air restaurant with natural textures'
   },
   {
@@ -51,8 +49,8 @@ export default function Dining() {
             <p>Island flavours, warm hospitality, and unhurried moments beside the sea.</p>
           </div>
           <div className={styles.actions}>
-            <a className="home-button home-button--accent" href="#menu">Explore the menu</a>
-            <a className="home-button home-button--outline" href="#reserve">Reserve a table</a>
+            <a className="home-button home-button--outline" href="#menu">Explore the menu</a>
+            <a className="home-button home-button--accent home-button--attention" href="mailto:reservation@hbfgilit.com?subject=Restaurant%20Table%20Reservation">Reserve a table</a>
           </div>
         </div>
       </section>
@@ -98,35 +96,28 @@ export default function Dining() {
         <div className={`${styles.container} ${styles.menuInner}`}>
           <div className={styles.menuHeading}>
             <span className={styles.eyebrowMuted}>Seasonal offerings</span>
-            <h2>A preview of our menu</h2>
-            <p>Browse a few sample dishes and drinks from the kitchen. Final menu items and availability are subject to confirmation.</p>
+            <h2>Our Signature</h2>
+            <p>Signature food and drink selections. Final names and availability can be updated by the hotel.</p>
           </div>
           <div className={styles.menuShowcase}>
             <div className={styles.menu}>
-              <aside className={styles.specialOffer} aria-label="Today's special offer">
-                <span className={styles.specialOfferLabel}>Today&apos;s special offer</span>
-                <h3>Island Catch Set</h3>
-                <p>Grilled catch of the day, seasonal sides, and a refreshing island juice.</p>
-                <span className={styles.specialOfferNote}>Sample offer — ask our team for today&apos;s availability.</span>
-              </aside>
               <MenuTabs />
             </div>
             <div className={styles.menuGallery} aria-label="Sample menu dishes">
               <figure className={`${styles.menuPhoto} ${styles.menuPhotoMain}`}>
                 <Image src="/images/food_banner.jpg" alt="Grilled prawns served with island sides" fill sizes="(max-width: 900px) 100vw, 28vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Island prawn platter</figcaption>
+                <figcaption className={styles.menuPhotoCaption}>Signature food photograph placeholder</figcaption>
               </figure>
               <figure className={styles.menuPhoto}>
                 <Image src="/images/food_dining.jpg" alt="Creamy pasta served with toasted bread" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Kitchen favourites</figcaption>
+                <figcaption className={styles.menuPhotoCaption}>Food image placeholder</figcaption>
               </figure>
               <figure className={styles.menuPhoto}>
                 <Image src="/images/breakfast.jpg" alt="Breakfast plate with eggs, toast, and fresh sides" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Breakfast plate</figcaption>
+                <figcaption className={styles.menuPhotoCaption}>Breakfast photograph placeholder</figcaption>
               </figure>
             </div>
           </div>
-          <p className={styles.menuNote}>Menu items and today&apos;s offer are sample content. Please contact our team for the confirmed menu.</p>
         </div>
       </section>
 

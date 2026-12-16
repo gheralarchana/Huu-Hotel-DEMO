@@ -8,15 +8,15 @@ import { WhatsAppButton } from './WhatsAppButton';
 
 const links = [
   ['Home', '/'], ['About Us', '/about-us'], ['Rooms', '/rooms'],
-  ['Restaurant', '/dining'], ['Facilities', '/facilities'], ['Gallery', '/gallery'],
-  ['Location & Access', '/location'], ['Contact', '/contact']
+  ['Restaurants', '/dining'], ['Facilities', '/facilities'], ['Gallery', '/gallery'],
+  ['Location & Access', '/location'], ['Contact', '/contact'], ['Guest Review', '/guest-review']
 ] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isWarmTheme = pathname === '/' || pathname === '/about-us' || pathname === '/rooms' || pathname === '/room-detail' || pathname === '/dining' || pathname === '/location' || pathname === '/contact' || pathname === '/book-now';
+  const isWarmTheme = pathname === '/' || pathname === '/about-us' || pathname === '/rooms' || pathname === '/room-detail' || pathname === '/dining' || pathname === '/facilities' || pathname === '/gallery' || pathname === '/location' || pathname === '/contact' || pathname === '/guest-review' || pathname === '/book-now';
   const isCurrentPage = (href: string) => pathname === href || (href === '/rooms' && pathname === '/room-detail');
 
   useEffect(() => {

@@ -1,23 +1,19 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import styles from './restaurant.module.css';
 
 const categories = {
-  Food: [
-    { name: 'Grilled catch of the day', description: 'Local fish with island herbs and a seasonal side.' },
-    { name: 'Tropical garden bowl', description: 'Fresh greens, local produce, and a bright house dressing.' },
-    { name: 'Island prawn platter', description: 'Grilled prawns served with fresh lime and island sides.' }
+  Foods: [
+    { name: 'Signature dish placeholder', description: 'Replace with the approved food name and description.', image: '/images/food_banner.jpg' },
+    { name: 'Signature dish placeholder', description: 'Replace with the approved food name and description.', image: '/images/food_dining.jpg' },
+    { name: 'Signature dish placeholder', description: 'Replace with the approved food name and description.', image: '/images/fruits.jpg' }
   ],
   Drinks: [
-    { name: 'Fresh island juice', description: 'Seasonal fruit blended fresh and served chilled.' },
-    { name: 'Young coconut', description: 'A refreshing island classic, served straight from the shell.' },
-    { name: 'Coffee & tea', description: 'A comforting cup to enjoy at any time of day.' }
-  ],
-  'Breakfast Plate': [
-    { name: 'Hu’u island breakfast', description: 'Eggs, toast, and a selection of seasonal breakfast sides.' },
-    { name: 'Tropical fruit plate', description: 'Fresh-cut island fruit, prepared daily.' },
-    { name: 'Sunrise pancakes', description: 'Soft pancakes served with fruit and a touch of honey.' }
+    { name: 'Signature drink placeholder', description: 'Replace with the approved drink name and description.', image: '/images/cocktail.jpg' },
+    { name: 'Signature drink placeholder', description: 'Replace with the approved drink name and description.', image: '/images/fruits.jpg' },
+    { name: 'Signature drink placeholder', description: 'Replace with the approved drink name and description.', image: '/images/breakfast.jpg' }
   ]
 };
 
@@ -25,7 +21,7 @@ type Category = keyof typeof categories;
 const categoryNames = Object.keys(categories) as Category[];
 
 export default function MenuTabs() {
-  const [selected, setSelected] = useState<Category>('Food');
+  const [selected, setSelected] = useState<Category>('Foods');
 
   return (
     <div className={styles.menu}>
@@ -43,11 +39,16 @@ export default function MenuTabs() {
         ))}
       </div>
       <div className={styles.menuPanel} aria-live="polite">
-        {categories[selected].map(item => (
-          <article className={styles.menuItem} key={item.name}>
-            <div>
+        {categories[selected].map((item, index) => (
+          <article className={styles.menuItem} key={`${selected}-${index}`}>
+            <div className={styles.signatureItem}>
+              <div className={styles.signatureImage}>
+                <Image src={item.image} alt={item.name} fill sizes="(max-width: 600px) 45vw, 160px" className={styles.coverImage} />
+              </div>
+              <div>
               <h3>{item.name}</h3>
               <p>{item.description}</p>
+              </div>
             </div>
           </article>
         ))}

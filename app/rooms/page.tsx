@@ -2,12 +2,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CalendarIcon } from '@/components/ActionIcons';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
+import { siteAssets } from '@/lib/site-assets';
 
 type Room = {
   id: string;
   category: string;
   name: string;
   image: string;
+  secondaryImage: string;
   imageAlt: string;
   description: string;
   amenities: readonly string[];
@@ -18,19 +20,21 @@ const rooms: Room[] = [
     id: 'superior',
     category: ' ',
     name: 'Superior Room',
-    image: '/images/superior.jpeg',
+    image: siteAssets.rooms.superiorBedroom,
+    secondaryImage: siteAssets.rooms.superiorCorridor,
     imageAlt: 'Superior room and hotel pool courtyard',
     description: 'Our signature beachfront sanctuary pairs handcrafted timber details with natural wood furnishings and an airy private terrace for unhurried island mornings.',
-    amenities: ['Private terrace', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
+    amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror']
   },
   {
     id: 'deluxe',
     category: ' ',
     name: 'Deluxe Room',
-    image: '/images/deluxe.jpeg',
+    image: siteAssets.rooms.deluxeBedroom,
+    secondaryImage: siteAssets.rooms.deluxePool,
     imageAlt: 'Deluxe room with a king bed and balcony',
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
-    amenities: ['Garden seating', 'Air conditioning', 'En-suite shower', 'Wi-Fi access', 'Tea & coffee', 'Daily housekeeping']
+    amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror']
   }
 ];
 
@@ -39,6 +43,7 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
     <article id={`${room.id}-room`} className={`room-card ${reverse ? 'room-card--reverse' : ''}`}>
       <div className="room-card__photo">
         <Image src={room.image} alt={room.imageAlt} fill sizes="(max-width: 900px) 100vw, 58vw" className="room-card__image" />
+        <Image src={room.secondaryImage} alt={`${room.name} alternate view`} fill sizes="(max-width: 900px) 100vw, 58vw" className="room-card__image room-card__secondary-image" />
       </div>
       <div className="room-card__content">
         <div>
@@ -47,16 +52,23 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
           <p className="room-card__description">{room.description}</p>
         </div>
         <dl className="room-specs">
-          <div><dt>Room size</dt><dd>Available on request</dd></div>
-          <div><dt>Bed type</dt><dd>Please inquire</dd></div>
+          <div><dt>Room size</dt><dd>24 Square Meters</dd></div>
+          <div><dt>Bed type</dt><dd>King Size Bed (180 cm x 200 cm)</dd></div>
         </dl>
         <div className="room-amenities">
           <div className="room-amenities__heading">
-            <h3>Concept amenities</h3>
-            <p>Final inclusions are subject to confirmation by the hotel.</p>
+            <h3>Concept &amp; Amenities</h3>
           </div>
           <ul>
             {room.amenities.map(amenity => <li key={amenity}><span aria-hidden="true">✓</span>{amenity}</li>)}
+          </ul>
+        </div>
+        <div className="room-detail-amenities">
+          <h3>Private Bathroom</h3>
+          <ul>
+            {['Toilet Paper', 'Bath Towels', 'Shower', 'Toilet', 'Hair Dryer', 'Body Soap', 'Shampoo', 'Hand Soap', 'Toothbrush', 'Combs'].map(amenity => (
+              <li key={amenity}><span aria-hidden="true">✓</span>{amenity}</li>
+            ))}
           </ul>
         </div>
         <div className="room-card__actions">
