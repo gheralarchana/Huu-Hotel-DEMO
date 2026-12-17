@@ -29,7 +29,7 @@ export default function AboutUs() {
       <section className="home-section about-story">
         <div className="home-container home-split home-split--reverse">
           <div className="home-photo about-photo--story">
-            <AboutPhoto src={photos.philosophy} alt="Placeholder photograph for the hotel philosophy" sizes="(max-width: 900px) 100vw, 58vw" />
+            <AboutPhoto src={"/images/huubar.jpg"} alt="Placeholder photograph for the hotel philosophy" sizes="(max-width: 900px) 100vw, 58vw" />
           </div>
           <div className="home-copy">
             <span className="home-eyebrow home-eyebrow--muted">Hotel Philosophy</span>

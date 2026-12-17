@@ -46,8 +46,8 @@ export default function Home() {
           </div>
           <div className="home-experience-grid">
             <article className="home-experience-card">
-              <div className="home-photo home-photo--experience">
-                <HomeImage src={photos.sunrise} alt="Golden sunrise over calm waters and distant Mount Rinjani" sizes="(max-width: 768px) 100vw, 50vw" />
+              <div className="home-photo home-photo--experience home-photo--expanded">
+                <HomeImage src={"/images/sunriseandsunsets.jpg"} alt="Golden sunrise over calm waters and distant Mount Rinjani" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="home-card-copy">
                 <span className="home-eyebrow home-eyebrow--muted">Morning Light</span>
@@ -56,8 +56,8 @@ export default function Home() {
               </div>
             </article>
             <article className="home-experience-card">
-              <div className="home-photo home-photo--experience">
-                <HomeImage src={photos.sunset} alt="Warm golden sunset over the ocean from the beach" sizes="(max-width: 768px) 100vw, 50vw" />
+              <div className="home-photo home-photo--experience home-photo--expanded">
+                <HomeImage src={"/images/amberdusk.jpg"} alt="Warm golden sunset over the ocean from the beach" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="home-card-copy">
                 <span className="home-eyebrow home-eyebrow--muted">Evening Glow</span>

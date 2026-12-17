@@ -1,12 +1,13 @@
-import Image from 'next/image';
-import { siteAssets } from '@/lib/site-assets';
-
 export default function Location() {
   return (
-    <main className="location-map-page">
-      <figure className="location-map-only" aria-label="Island map placeholder for Hu'u Beach Front Hotel">
-        <Image src={siteAssets.map} alt="Placeholder island map location image" fill priority sizes="100vw" className="location-map-only__image" />
+    <section className="location-map-page">
+      <figure className="location-map location-map--preview" aria-label="Dummy map preview for Hu'u Beach Front Hotel on Gili Trawangan">
+        <span className="location-map__marker" aria-hidden="true">📍</span>
+        <strong>Hu&apos;u Beach Front Hotel</strong>
+        <p>Gili Trawangan, North Lombok, Indonesia</p>
+        <span className="location-map__label">LOCATION &amp; ACCESS · MAP PREVIEW</span>
+        <figcaption className="location-map-note">Placeholder map only. Accurate directions will be added later.</figcaption>
       </figure>
-    </main>
+    </section>
   );
 }
