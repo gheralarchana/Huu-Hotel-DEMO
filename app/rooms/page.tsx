@@ -20,9 +20,9 @@ const rooms: Room[] = [
     id: 'superior',
     category: ' ',
     name: 'Superior Room',
-    image: siteAssets.rooms.superiorBedroom,
-    secondaryImage: siteAssets.rooms.superiorCorridor,
-    imageAlt: 'Superior room and hotel pool courtyard',
+    image: siteAssets.rooms.superiorListingPrimary,
+    secondaryImage: siteAssets.rooms.superiorListingSecondary,
+    imageAlt: 'Superior room with natural-wood furnishings and balcony',
     description: 'Our signature beachfront sanctuary pairs handcrafted timber details with natural wood furnishings and an airy private terrace for unhurried island mornings.',
     amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror']
   },
@@ -30,9 +30,9 @@ const rooms: Room[] = [
     id: 'deluxe',
     category: ' ',
     name: 'Deluxe Room',
-    image: siteAssets.rooms.deluxeBedroom,
-    secondaryImage: siteAssets.rooms.deluxePool,
-    imageAlt: 'Deluxe room with a king bed and balcony',
+    image: siteAssets.rooms.deluxeListingPrimary,
+    secondaryImage: siteAssets.rooms.deluxeListingSecondary,
+    imageAlt: 'Aerial view of the hotel pool and surrounding rooms',
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
     amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror']
   }
@@ -42,8 +42,12 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
   return (
     <article id={`${room.id}-room`} className={`room-card ${reverse ? 'room-card--reverse' : ''}`}>
       <div className="room-card__photo">
-        <Image src={room.image} alt={room.imageAlt} fill sizes="(max-width: 900px) 100vw, 58vw" className="room-card__image" />
-        <Image src={room.secondaryImage} alt={`${room.name} alternate view`} fill sizes="(max-width: 900px) 100vw, 58vw" className="room-card__image room-card__secondary-image" />
+        <div className="room-card__image-frame">
+          <Image src={room.image} alt={room.imageAlt} fill sizes="(max-width: 900px) 100vw, 58vw" loading={room.id === 'superior' ? 'eager' : undefined} className="room-card__image" />
+        </div>
+        <div className="room-card__image-frame room-card__image-frame--secondary">
+          <Image src={room.secondaryImage} alt={`${room.name} alternate view`} fill sizes="(max-width: 900px) 100vw, 58vw" className="room-card__image" />
+        </div>
       </div>
       <div className="room-card__content">
         <div>

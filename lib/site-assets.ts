@@ -16,16 +16,46 @@ export const siteAssets = {
     location: '/images/main_slider3.jpg'
   },
   about: {
-    philosophy: '/images/aboutusmain.jpg',
-    history: '/images/bamboo.jpg',
-    development: '/images/resto_main.jpg',
-    identity: '/images/tropicalsetting.jpg'
+    hero: '/images/main_slider5.jpg',
+    story: '/images/aboutusmain.jpg',
+    gallery: [
+      {
+        src: '/images/sunriseandsunsets.jpg',
+        alt: 'Golden evening light over the water near Gili Trawangan',
+        caption: 'Light over the Lombok Strait',
+        layout: 'galleryBeach'
+      },
+      {
+        src: '/images/premium.jpg',
+        alt: 'A welcoming hotel room with warm natural-wood details',
+        caption: 'A restful place to return to',
+        layout: 'galleryRoom'
+      },
+      {
+        src: '/images/tropicalsetting.jpg',
+        alt: 'Open-air dining amid the tropical setting at HU’U Beach Front Hotel',
+        caption: 'Dining in the tropics',
+        layout: 'galleryDining'
+      },
+      {
+        src: '/images/main_slider5.jpg',
+        alt: 'Poolside loungers and umbrellas at HU’U Beach Front Hotel',
+        caption: 'Time to unwind by the pool',
+        layout: 'galleryGarden'
+      }
+    ],
+    location: '/images/main_slider3.jpg',
+    closing: '/images/sunrise.png'
   },
   rooms: {
     superiorCorridor: '/images/hero1.jpg',
     superiorBedroom: '/images/superior.jpeg',
     deluxePool: '/images/main_slider5.jpg',
-    deluxeBedroom: '/images/deluxe.jpeg'
+    deluxeBedroom: '/images/deluxe.jpeg',
+    superiorListingPrimary: '/images/hero1.jpg',
+    superiorListingSecondary: '/images/hero6.jpg',
+    deluxeListingPrimary: '/images/hero6.jpg',
+    deluxeListingSecondary: '/images/premium.jpg'
   },
   dining: {
     hero: '/images/resto1.jpg',
@@ -62,14 +92,5 @@ export const siteAssets = {
     '/images/main_slider5.jpg',
     '/images/main_slider6.jpg'
   ],
-  map: '/images/main_slider3.jpg',
-  promotions: [
-    {
-      title: 'Plan an Island Stay',
-      description: 'Placeholder promotional content. Replace with the hotel’s approved offer.',
-      image: '/images/main_slider2.jpg',
-      actionLabel: 'Take Our Special Rate',
-      href: '/book-now'
-    }
-  ]
+  map: '/images/main_slider3.jpg'
 } as const;

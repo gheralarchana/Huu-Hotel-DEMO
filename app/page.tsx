@@ -14,8 +14,8 @@ const photos = {
   deluxe: siteAssets.home.deluxe
 };
 
-function HomeImage({ src, alt, sizes, priority = false }: { src: string; alt: string; sizes: string; priority?: boolean }) {
-  return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="home-image" />;
+function HomeImage({ src, alt, sizes, priority = false, loading }: { src: string; alt: string; sizes: string; priority?: boolean; loading?: 'eager' | 'lazy' }) {
+  return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} loading={loading} className="home-image" />;
 }
 
 export default function Home() {
@@ -111,7 +111,7 @@ export default function Home() {
             </article>
             <article className="home-room-card">
               <div className="home-photo home-photo--room">
-                <HomeImage src={photos.deluxe} alt="Deluxe Room with a large bed and warm natural-wood details" sizes="(max-width: 768px) 100vw, 50vw" />
+                <HomeImage src={"/images/hero2.jpg"} alt="Deluxe Room with a large bed and warm natural-wood details" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="home-card-copy">
                 <h3>Deluxe Room</h3>
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
           <div className="home-location-photo">
             <div className="home-photo home-photo--coast">
-              <HomeImage src="/images/main_slider3.jpg" alt="Pemandangan area hotel, kolam renang, dan kamar dari atas" sizes="(max-width: 900px) 100vw, 50vw" />
+              <HomeImage src="/images/main_slider3.jpg" alt="Pemandangan area hotel, kolam renang, dan kamar dari atas" sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
             </div>
             <div className="home-location-caption"><span>Gili Trawangan Shore</span><Link href="/location">Open Map</Link></div>
           </div>
