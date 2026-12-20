@@ -7,15 +7,15 @@ import { siteAssets } from '@/lib/site-assets';
 const photos = {
   hero: siteAssets.dining.hero,
   main: siteAssets.dining.main,
-  sunset: siteAssets.dining.goldenHour
+  sunset: '/images/goldenhour.jpg'
 };
 
 const moments = [
   {
     title: 'Beachfront dining',
     description: 'Settle in by the shore and enjoy the ocean breeze with every meal.',
-    image: siteAssets.dining.beachfront,
-    alt: 'Turquoise ocean and soft white sand along a tropical shoreline'
+    image: '/images/beachfrontdining.jpg',
+    alt: 'Beachfront dining area at HU’U Beach Front Hotel'
   },
   {
     title: 'A tropical setting',
@@ -40,7 +40,7 @@ export default function Dining() {
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
-        <Image src={photos.hero} alt="The tropical shoreline at Gili Trawangan" fill priority sizes="100vw" className={styles.heroImage} />
+        <Image src="/images/restaurant.jpg" alt="Beachfront restaurant at HU'U Beach Front Hotel" fill priority sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroShade} />
         <div className={styles.heroContent}>
           <div className={styles.heroCopy}>
@@ -105,16 +105,16 @@ export default function Dining() {
             </div>
             <div className={styles.menuGallery} aria-label="Sample menu dishes">
               <figure className={`${styles.menuPhoto} ${styles.menuPhotoMain}`}>
-                <Image src="/images/food_banner.jpg" alt="Grilled prawns served with island sides" fill sizes="(max-width: 900px) 100vw, 28vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Signature food photograph placeholder</figcaption>
+                <Image src="/images/foodsignature1.jpg" alt="Island Signature Bowl" fill sizes="(max-width: 900px) 100vw, 28vw" className={styles.coverImage} />
+                <figcaption className={styles.menuPhotoCaption}>Island Signature Bowl</figcaption>
               </figure>
               <figure className={styles.menuPhoto}>
-                <Image src="/images/food_dining.jpg" alt="Creamy pasta served with toasted bread" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Food image placeholder</figcaption>
+                <Image src="/images/foodsignature2.jpg" alt="Seaside Pasta Selection" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
+                <figcaption className={styles.menuPhotoCaption}>Seaside Pasta Selection</figcaption>
               </figure>
               <figure className={styles.menuPhoto}>
-                <Image src="/images/breakfast.jpg" alt="Breakfast plate with eggs, toast, and fresh sides" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Breakfast photograph placeholder</figcaption>
+                <Image src="/images/breakfastplate1.jpg" alt="Island Sunrise Plate" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
+                <figcaption className={styles.menuPhotoCaption}>Island Sunrise Plate</figcaption>
               </figure>
             </div>
           </div>

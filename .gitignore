@@ -28,6 +28,14 @@ pnpm-debug.log*
 # Local originals of optimized site images
 /.image-source-backup/
 
+# Camera originals are kept locally; browser-ready JPEG copies are deployed
+/public/images/gallery/*.ARW
+/public/images/gallery/*.arw
+/public/images/gallery/*.HEIC
+/public/images/gallery/*.heic
+/public/images/gallery/*.RW2
+/public/images/gallery/*.rw2
+
 # OS and editor files
 .DS_Store
 Thumbs.db

@@ -79,7 +79,7 @@ export default function AboutUs() {
     <div className={`about-page ${styles.page}`}>
       <section className={styles.hero}>
         <AboutImage
-          src={photos.hero}
+          src="/images/aboutus.jpeg"
           alt="Poolside loungers and tropical greenery at HU'U Beach Front Hotel"
           sizes="100vw"
           preload

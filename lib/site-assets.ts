@@ -68,15 +68,15 @@ export const siteAssets = {
     drinks: ['/images/cocktail.jpg', '/images/fruits.jpg', '/images/breakfast.jpg']
   },
   facilities: {
-    hero: '/images/main_slider5.jpg',
-    pool: '/images/main_slider5.jpg',
-    loungers: '/images/hero5.jpg',
-    wifi: '/images/images7.jpg',
-    restaurant: '/images/resto_main.jpg',
+    hero: '/images/facilities.jpg',
+    pool: '/images/swimmingpool.jpg',
+    loungers: '/images/sunloungers.jpg',
+    wifi: '/images/highspeedwifi.png',
+    restaurant: '/images/restaurant.jpg',
     bike: '/images/hero3.jpg',
     excursion: '/images/main_slider2.jpg',
-    roomService: '/images/food_dining.jpg',
-    laundry: '/images/restofaci.jpg'
+    roomService: '/images/roomservice.jpeg',
+    laundry: '/images/laundryservice.jpg'
   },
   gallery: [
     '/images/hero1.jpg',
@@ -90,7 +90,24 @@ export const siteAssets = {
     '/images/main_slider3.jpg',
     '/images/main_slider4.jpg',
     '/images/main_slider5.jpg',
-    '/images/main_slider6.jpg'
+    '/images/main_slider6.jpg',
+    '/images/gallery/gallery-01.jpg',
+    '/images/gallery/gallery-02.jpg',
+    '/images/gallery/gallery-03.jpg',
+    '/images/gallery/gallery-04.jpg',
+    '/images/gallery/gallery-05.jpg',
+    '/images/gallery/gallery-06.jpg',
+    '/images/gallery/gallery-07.jpg',
+    '/images/gallery/gallery-08.jpg',
+    '/images/gallery/gallery-09.jpg',
+    '/images/gallery/gallery-10.jpg',
+    '/images/gallery/gallery-11.jpg',
+    '/images/gallery/gallery-12.jpg',
+    '/images/gallery/gallery-13.jpg',
+    '/images/gallery/gallery-14.jpg',
+    '/images/gallery/gallery-15.jpg',
+    '/images/gallery/gallery-16.jpg',
+    '/images/gallery/gallery-17.jpg'
   ],
   map: '/images/main_slider3.jpg'
 } as const;
