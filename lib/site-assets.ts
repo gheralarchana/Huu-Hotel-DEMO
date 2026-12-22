@@ -53,7 +53,7 @@ export const siteAssets = {
     deluxePool: '/images/main_slider5.jpg',
     deluxeBedroom: '/images/deluxe.jpeg',
     superiorListingPrimary: '/images/hero1.jpg',
-    superiorListingSecondary: '/images/hero6.jpg',
+    superiorListingSecondary: '/images/rooms3.jpeg',
     deluxeListingPrimary: '/images/hero6.jpg',
     deluxeListingSecondary: '/images/premium.jpg'
   },
