@@ -205,7 +205,7 @@
 }
 
 .momentPhoto {
-  height: 290px;
+  height: 340px;
 }
 
 .momentCopy {
@@ -378,8 +378,8 @@
 .menuGallery {
   display: grid;
   min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, 1fr);
   gap: 14px;
 }
 
@@ -532,7 +532,7 @@
   }
 
   .momentCard:last-child .momentPhoto {
-    height: 340px;
+    height: 390px;
   }
 
   .menuShowcase {
@@ -540,7 +540,7 @@
   }
 
   .menuPhotoMain {
-    min-height: 380px;
+    min-height: 280px;
   }
 }
 
@@ -600,7 +600,7 @@
 
   .momentPhoto,
   .momentCard:last-child .momentPhoto {
-    height: 250px;
+    height: 300px;
   }
 
   .galleryPhoto {

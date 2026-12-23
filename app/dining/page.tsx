@@ -15,19 +15,22 @@ const moments = [
     title: 'Beachfront dining',
     description: 'Settle in by the shore and enjoy the ocean breeze with every meal.',
     image: '/images/beachfrontdining.jpg',
-    alt: 'Beachfront dining area at HU’U Beach Front Hotel'
+    alt: 'Beachfront dining area at HU’U Beach Front Hotel',
+    loading: 'eager' as const
   },
   {
     title: 'A tropical setting',
     description: 'Relax in an open, welcoming space inspired by island living.',
     image: siteAssets.dining.tropical,
-    alt: 'Warmly lit open-air restaurant with natural textures'
+    alt: 'Warmly lit open-air restaurant with natural textures',
+    loading: 'lazy' as const
   },
   {
     title: 'Golden-hour gatherings',
     description: 'Make time for long conversations as the sky changes over the sea.',
     image: photos.sunset,
-    alt: 'Golden evening light falling across the ocean'
+    alt: 'Golden evening light falling across the ocean',
+    loading: 'lazy' as const
   }
 ];
 
@@ -49,7 +52,6 @@ export default function Dining() {
             <p>Island flavours, warm hospitality, and unhurried moments beside the sea.</p>
           </div>
           <div className={styles.actions}>
-            <a className="home-button home-button--outline" href="#menu">Explore the menu</a>
             <a className="home-button home-button--accent home-button--attention" href="mailto:reservation@hbfgilit.com?subject=Restaurant%20Table%20Reservation">Reserve a table</a>
           </div>
         </div>
@@ -79,7 +81,7 @@ export default function Dining() {
             {moments.map(moment => (
               <article className={styles.momentCard} key={moment.title}>
                 <div className={styles.momentPhoto}>
-                  <Image src={moment.image} alt={moment.alt} fill sizes="(max-width: 900px) 100vw, 33vw" className={styles.coverImage} />
+                  <Image src={moment.image} alt={moment.alt} fill sizes="(max-width: 900px) 100vw, 33vw" loading={moment.loading} className={styles.coverImage} />
                 </div>
                 <div className={styles.momentCopy}>
                   <h3>{moment.title}</h3>
@@ -99,25 +101,7 @@ export default function Dining() {
             <h2>Our Signature</h2>
             <p>Signature food and drink selections. Final names and availability can be updated by the hotel.</p>
           </div>
-          <div className={styles.menuShowcase}>
-            <div className={styles.menu}>
-              <MenuTabs />
-            </div>
-            <div className={styles.menuGallery} aria-label="Sample menu dishes">
-              <figure className={`${styles.menuPhoto} ${styles.menuPhotoMain}`}>
-                <Image src="/images/foodsignature1.jpg" alt="Island Signature Bowl" fill sizes="(max-width: 900px) 100vw, 28vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Island Signature Bowl</figcaption>
-              </figure>
-              <figure className={styles.menuPhoto}>
-                <Image src="/images/foodsignature2.jpg" alt="Seaside Pasta Selection" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Seaside Pasta Selection</figcaption>
-              </figure>
-              <figure className={styles.menuPhoto}>
-                <Image src="/images/breakfastplate1.jpg" alt="Island Sunrise Plate" fill sizes="(max-width: 600px) 50vw, 18vw" className={styles.coverImage} />
-                <figcaption className={styles.menuPhotoCaption}>Island Sunrise Plate</figcaption>
-              </figure>
-            </div>
-          </div>
+          <MenuTabs />
         </div>
       </section>
 

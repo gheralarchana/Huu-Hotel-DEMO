@@ -17,8 +17,8 @@ export const promotions: readonly PromotionSlide[] = [
     highlight: 'Special Stay Offer',
     actionLabel: 'Explore Our Rooms',
     href: '/rooms',
-    image: '/images/main_slider1.jpg',
-    imageAlt: 'Beachfront dining terrace and shoreline at HU’U BeachFront Hotel'
+    image: '/images/popup/popup1.jpeg',
+    imageAlt: 'HU’U BeachFront Hotel promotional offer'
   },
   {
     id: 'taste-of-paradise',
@@ -27,8 +27,8 @@ export const promotions: readonly PromotionSlide[] = [
     highlight: 'Restaurant Special',
     actionLabel: 'Explore Restaurant',
     href: '/dining',
-    image: '/images/resto_main.jpg',
-    imageAlt: 'Open-air restaurant surrounded by tropical greenery'
+    image: '/images/popup/popup2.jpeg',
+    imageAlt: 'HU’U BeachFront Hotel dining promotion'
   },
   {
     id: 'lombok-getaway',
@@ -37,7 +37,7 @@ export const promotions: readonly PromotionSlide[] = [
     highlight: 'Limited Time Offer',
     actionLabel: 'Book Your Stay',
     href: '/book-now',
-    image: '/images/amberdusk.jpg',
-    imageAlt: 'Warm sunset light over the water near the beach'
+    image: '/images/popup/popup3.jpeg',
+    imageAlt: 'HU’U BeachFront Hotel limited-time promotion'
   }
 ];

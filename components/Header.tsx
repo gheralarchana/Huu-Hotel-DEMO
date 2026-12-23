@@ -7,9 +7,9 @@ import { CalendarIcon } from './ActionIcons';
 import { WhatsAppButton } from './WhatsAppButton';
 
 const links = [
-  ['Home', '/'], ['About Us', '/about-us'], ['Guest Review', '/guest-review'], ['Rooms', '/rooms'],
+  ['Home', '/'], ['About Us', '/about-us'], ['Rooms', '/rooms'],
   ['Restaurants', '/dining'], ['Facilities', '/facilities'], ['Gallery', '/gallery'],
-  ['Location & Access', '/location'], ['Contact', '/contact']
+  ['Location & Access', '/location'], ['Contact', '/contact'], ['Guest Review', '/guest-review']
 ] as const;
 
 export function Header() {

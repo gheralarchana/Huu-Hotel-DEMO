@@ -86,18 +86,10 @@ export default function AboutUs() {
         />
         <div className={styles.heroShade} />
         <div className={styles.heroContent}>
-          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">About Us</span>
-          </nav>
+          
           <span className={styles.heroEyebrow}>A slower pace by the sea</span>
-          <h1>Discover HU&apos;U<br />BeachFront Hotel</h1>
+          <h1>Discover HU&apos;U<br />Beach Front Hotel</h1>
           <p>A place where tropical beauty meets comfort, tranquility, and unforgettable moments.</p>
-          <a className={styles.heroScroll} href="#our-story">
-            <span aria-hidden="true" />
-            Get to know us
-          </a>
         </div>
       </section>
 
@@ -126,9 +118,6 @@ export default function AboutUs() {
               hospitality, and time to take in the beauty just beyond your door. It is an invitation to
               feel at home while discovering a little more of Lombok.
             </p>
-            <Link className={styles.textLink} href="/location">
-              Find us on Gili Trawangan <span aria-hidden="true">↗</span>
-            </Link>
           </ScrollReveal>
         </div>
       </section>

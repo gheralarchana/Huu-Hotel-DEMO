@@ -1,23 +1,23 @@
 export const siteAssets = {
   home: {
     hero: [
-      { src: '/images/main_slider3.jpg', alt: 'Hu’u Beach Front Hotel close to the Gili Trawangan shoreline' },
-      { src: '/images/hero3.jpg', alt: 'Hotel courtyard and swimming pool beside the tropical gardens' },
+      { src: '/images/main_slider1.jpg', alt: 'Hu’u Beach Front Hotel close to the Gili Trawangan shoreline' },
+      { src: '/images/main_slider2.jpeg', alt: 'Hotel courtyard and swimming pool beside the tropical gardens' },
       { src: '/images/hero4.jpg', alt: 'Afternoon atmosphere around the hotel and pool' },
-      { src: '/images/hero5.jpg', alt: 'Swimming pool and beachfront lounge area' },
+      { src: '/images/viewhotel2.jpg', alt: 'Panoramic view of the hotel and surrounding island landscape' },
       { src: '/images/hero6.jpg', alt: 'Hotel bedroom interior with natural wood details' }
     ],
     welcome: '/images/bamboo.jpg',
     sunrise: '/images/sunrise.png',
     sunset: '/images/main_slider2.jpg',
-    turtle: '/images/main_slider4.jpg',
+    turtle: '/images/excursionservice.jpg',
     superior: '/images/deluxe.jpg',
     deluxe: '/images/premium.jpg',
     location: '/images/main_slider3.jpg'
   },
   about: {
     hero: '/images/main_slider5.jpg',
-    story: '/images/aboutusmain.jpg',
+    story: '/images/hotelview1.jpg',
     gallery: [
       {
         src: '/images/sunriseandsunsets.jpg',
@@ -52,10 +52,10 @@ export const siteAssets = {
     superiorBedroom: '/images/superior.jpeg',
     deluxePool: '/images/main_slider5.jpg',
     deluxeBedroom: '/images/deluxe.jpeg',
-    superiorListingPrimary: '/images/hero1.jpg',
+    superiorListingPrimary: '/images/aboutus.jpeg',
     superiorListingSecondary: '/images/rooms3.jpeg',
-    deluxeListingPrimary: '/images/hero6.jpg',
-    deluxeListingSecondary: '/images/premium.jpg'
+    deluxeListingPrimary: '/images/main_slider5.jpg',
+    deluxeListingSecondary: '/images/hero1.jpg'
   },
   dining: {
     hero: '/images/resto1.jpg',
@@ -68,13 +68,13 @@ export const siteAssets = {
     drinks: ['/images/cocktail.jpg', '/images/fruits.jpg', '/images/breakfast.jpg']
   },
   facilities: {
-    hero: '/images/facilities.jpg',
+    hero: '/images/main_slider3.jpg',
     pool: '/images/swimmingpool.jpg',
-    loungers: '/images/sunloungers.jpg',
+    loungers: '/images/sunloungers1.jpg',
     wifi: '/images/highspeedwifi.png',
     restaurant: '/images/restaurant.jpg',
-    bike: '/images/hero3.jpg',
-    excursion: '/images/main_slider2.jpg',
+    bike: '/images/bikerental.jpg',
+    excursion: '/images/excursionservice.jpg',
     roomService: '/images/roomservice.jpeg',
     laundry: '/images/laundryservice.jpg'
   },

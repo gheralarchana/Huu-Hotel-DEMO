@@ -20,7 +20,7 @@ export default function Contact() {
             <div className="contact-details">
               <dl className="contact-detail-list">
                 <div><dt>Phone</dt><dd><a href="tel:+6281958248919">+62 819-5824-8919</a></dd></div>
-                <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281958248919" target="_blank" rel="noopener noreferrer">6281958248919</a></dd></div>
+                <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281958248919" target="_blank" rel="noopener noreferrer">+6281958248919</a></dd></div>
                 <div><dt>Email</dt><dd><a href={`mailto:${reservationEmail}?subject=${reservationSubject}&body=${welcomeTemplate}`}>{reservationEmail}</a></dd></div>
               </dl>
               <div className="contact-actions">

@@ -32,7 +32,7 @@ export default function Home() {
             <p>Here, time slows to the rhythm of the tide—offering unhurried hospitality, direct reef access, and uninterrupted views from dawn until dusk.</p>
           </div>
           <div className="home-photo home-photo--welcome">
-            <HomeImage src={"/images/bamboo.jpg"} alt="Open-air beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />
+            <HomeImage src={"/images/huubar.jpg"} alt="Open-air beachfront lounge and plunge pool" sizes="(max-width: 900px) 100vw, 58vw" />
           </div>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function Home() {
             </article>
             <article className="home-room-card">
               <div className="home-photo home-photo--room">
-                <HomeImage src={"/images/hero2.jpg"} alt="Deluxe Room with a large bed and warm natural-wood details" sizes="(max-width: 768px) 100vw, 50vw" />
+                <HomeImage src={"/images/hotelview1.jpg"} alt="Deluxe Room with a large bed and warm natural-wood details" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <div className="home-card-copy">
                 <h3>Deluxe Room</h3>
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
           <div className="home-location-photo">
             <div className="home-photo home-photo--coast">
-              <HomeImage src="/images/main_slider3.jpg" alt="Pemandangan area hotel, kolam renang, dan kamar dari atas" sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
+              <HomeImage src="/images/main_slider1.jpg" alt="Pemandangan area hotel, kolam renang, dan kamar dari atas" sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
             </div>
             <div className="home-location-caption"><span>Gili Trawangan Shore</span><Link href="/location">Open Map</Link></div>
           </div>

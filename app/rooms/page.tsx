@@ -24,7 +24,7 @@ const rooms: Room[] = [
     secondaryImage: siteAssets.rooms.superiorListingSecondary,
     imageAlt: 'Superior room with natural-wood furnishings and balcony',
     description: 'Our signature beachfront sanctuary pairs handcrafted timber details with natural wood furnishings and an airy private terrace for unhurried island mornings.',
-    amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror']
+    amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror', 'Mosquito Repellent']
   },
   {
     id: 'deluxe',
@@ -34,7 +34,7 @@ const rooms: Room[] = [
     secondaryImage: siteAssets.rooms.deluxeListingSecondary,
     imageAlt: 'Aerial view of the hotel pool and surrounding rooms',
     description: 'A tranquil tropical hideaway surrounded by palms and warm natural textures—crafted for restful nights after days spent swimming at Turtle Point.',
-    amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror']
+    amenities: ['Free Wi-Fi', 'Family Rooms', 'Non-Smoking Rooms', 'Electric Kettle', 'Tea/Coffee', 'Brown/White Sugar', 'Creamer', 'Refill Fresh Mineral Water', 'Safety Box', 'Mini Bar', 'Clothes Rack', 'Mirror', 'Mosquito Repellent']
   }
 ];
 
@@ -70,7 +70,7 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
         <div className="room-detail-amenities">
           <h3>Private Bathroom</h3>
           <ul>
-            {['Toilet Paper', 'Bath Towels', 'Shower', 'Toilet', 'Hair Dryer', 'Body Soap', 'Shampoo', 'Hand Soap', 'Toothbrush', 'Combs'].map(amenity => (
+            {['Toilet Paper', 'Bath Towels', 'Shower', 'Toilet', 'Hair Dryer', 'Body Soap', 'Shampoo', 'Hand Soap', 'Toothbrush', 'Tooth Paste', 'Hot/Cold Water', 'Combs'].map(amenity => (
               <li key={amenity}><span aria-hidden="true">✓</span>{amenity}</li>
             ))}
           </ul>

@@ -23,13 +23,6 @@ export default function GuestReviewPage() {
         />
         <div className={styles.heroShade} />
         <div className={styles.heroContent}>
-          <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-            <ol>
-              <li><Link href="/">Home</Link></li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">Guest Review</li>
-            </ol>
-          </nav>
           <span className={styles.heroEyebrow}>Stories from the island</span>
           <h1>Guest Experiences</h1>
           <p>Discover what our guests say about their unforgettable moments at HU&apos;U BeachFront Hotel.</p>
