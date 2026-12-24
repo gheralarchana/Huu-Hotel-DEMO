@@ -1,7 +1,5 @@
 export default function BookNow() {
-  const configuredBookingUrl = process.env.NEXT_PUBLIC_BOOKING_COM_URL?.trim();
-  const bookingUrl = configuredBookingUrl || '/contact';
-  const bookingIsConfigured = Boolean(configuredBookingUrl);
+  const bookingUrl = 'https://www.booking.com/hotel/id/hu-u-beach-front.id.html';
   const subject = encodeURIComponent("Hotel Reservation Inquiry – HU'U BeachFront Hotel");
   const body = encodeURIComponent(
     "Hello HU'U BeachFront Hotel Reservations Team,\n\nI would like to inquire about a reservation. Please find my details below:\n\nGuest name:\nCheck-in date:\nCheck-out date:\nNumber of guests:\nRoom preference (Premium / Deluxe):\nSpecial requests:\n\nThank you."
@@ -33,17 +31,15 @@ export default function BookNow() {
               <span className="booking-eyebrow">Book online</span>
               <h2 id="booking-platform-heading">Book via Booking.com</h2>
               <p>
-                {bookingIsConfigured
-                  ? 'Continue to our Booking.com property page to review its booking options.'
-                  : 'Online booking will be available here once the hotel property URL is configured.'}
+                Continue to our Booking.com property page to review its booking options.
               </p>
               <a
                 className="booking-button booking-button--special home-button--attention"
                 href={bookingUrl}
-                target={bookingIsConfigured ? '_blank' : undefined}
-                rel={bookingIsConfigured ? 'noopener noreferrer' : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {bookingIsConfigured ? 'Continue to Booking.com' : 'Contact the Hotel'}
+                BOOKING NOW
               </a>
             </article>
           </div>

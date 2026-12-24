@@ -8,7 +8,8 @@ const categories = {
   Foods: [
     { name: 'Prawn', description: 'A vibrant island-inspired dish balanced with fresh herbs and local flavours.', image: '/images/foodsignature1.jpg' },
     { name: 'Beef/Chicken Skewer', description: 'A comforting signature dish finished with bright, savoury island accents.', image: '/images/foodsignature2.jpg' },
-    { name: 'Beef Rib-Aye Aust (200gr)', description: 'Seasonal ingredients served with a fresh and generous dining experience.', image: '/images/foodsignature3.jpg' }
+    { name: 'Beef Rib-Aye Aust (200gr)', description: 'Seasonal ingredients served with a fresh and generous dining experience.', image: '/images/foodsignature3.jpg' },
+    { name: 'Ramen', description: 'A savoury ramen bowl served with comforting broth and classic toppings.', image: '/images/ramen.jpg' }
   ],
   Drinks: [
     { name: 'Sherly Temple', description: 'A crisp, refreshing signature drink with tropical citrus notes.', image: '/images/drinksignature1.jpg' },
