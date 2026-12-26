@@ -18,9 +18,9 @@ const categories = {
     { name: 'Pina Colada', description: 'A light and lively signature drink perfect for sunset gatherings.', image: '/images/pinacolana.jpeg' }
   ],
   Breakfast: [
-    { name: 'HU\'U Tropical Breakfast', description: 'A balanced morning plate featuring tropical flavours and a hearty finish.', image: '/images/breakfastplate2.jpg' },
-    { name: 'Coastal Morning Selection', description: 'Fresh breakfast favourites arranged for an easy start by the sea.', image: '/images/breakfastplate3.jpg' },
-    { name: 'Island Fruit & Grain', description: 'A lighter breakfast with fresh fruit, grains, and wholesome toppings.', image: '/images/breakfastplate4.jpg' }
+    { name: 'HU\'U Egg Any Style', description: 'Freshly prepared eggs cooked to your preference, whether scrambled, fried, poached, or boiled, served with a delicious breakfast accompaniment.', image: '/images/breakfastplate2.jpg' },
+    { name: 'Fruit Platter', description: 'A refreshing selection of fresh seasonal fruits, beautifully sliced and served to brighten your morning.', image: '/images/breakfastplate3.jpg' },
+    { name: 'Banana/Pineapple Pancake', description: 'Fluffy golden pancakes topped with sweet banana or juicy pineapple, served fresh for a delightful breakfast experience.', image: '/images/breakfastplate4.jpg' }
   ]
 };
 

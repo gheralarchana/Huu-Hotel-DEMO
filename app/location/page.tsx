@@ -82,12 +82,6 @@ export default function Location() {
                 <span>Gili Trawangan, North Lombok, Indonesia</span>
               </div>
             </address>
-            <DirectionsLink
-              className={styles.heroLink}
-              destination={hotelAddress}
-            >
-              Open in Google Maps
-            </DirectionsLink>
           </div>
           <div className={`${styles.locationPhoto} ${styles.heroPhoto}`}>
             <LocationPhoto
@@ -152,9 +146,6 @@ export default function Location() {
               current departure points, schedules, and transfer arrangements with your provider
               before you travel.
             </p>
-            <DirectionsLink className={styles.textLink} destination={hotelAddress}>
-              Plan your route
-            </DirectionsLink>
           </div>
 
           <div className={styles.routeList}>
