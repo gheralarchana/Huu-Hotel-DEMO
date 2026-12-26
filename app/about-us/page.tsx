@@ -6,27 +6,6 @@ import styles from './about-us.module.css';
 
 const photos = siteAssets.about;
 
-const principles = [
-  {
-    number: '01',
-    icon: 'hospitality',
-    title: 'Authentic Hospitality',
-    description: 'Warm, genuine service that makes every guest feel welcome.'
-  },
-  {
-    number: '02',
-    icon: 'serenity',
-    title: 'Natural Serenity',
-    description: 'A slower rhythm, surrounded by the coast and tropical beauty.'
-  },
-  {
-    number: '03',
-    icon: 'moments',
-    title: 'Memorable Experiences',
-    description: 'Meaningful moments shaped by the simple pleasures of island life.'
-  }
-] as const;
-
 function AboutImage({
   src,
   alt,
@@ -42,36 +21,6 @@ function AboutImage({
 }) {
   const imageLoadingProps = preload ? { preload: true } : loading ? { loading } : {};
   return <Image src={src} alt={alt} fill sizes={sizes} {...imageLoadingProps} className={styles.image} />;
-}
-
-function PrincipleIcon({ name }: { name: (typeof principles)[number]['icon'] }) {
-  if (name === 'hospitality') {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 37s-13-7.7-13-17a7.5 7.5 0 0 1 13-5.1A7.5 7.5 0 0 1 37 20c0 9.3-13 17-13 17Z" />
-        <path d="M16 25h5l2-4 3.5 8 2-4H33" />
-      </svg>
-    );
-  }
-
-  if (name === 'serenity') {
-    return (
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M8 29c4.5-5 9.5-5 14 0s9.5 5 14 0 7-5 9-3" />
-        <path d="M7 36c4.5-5 9.5-5 14 0s9.5 5 14 0 7-5 9-3" />
-        <path d="M25 22c0-7 4-12 12-15 0 8-4 13-12 15Z" />
-        <path d="M25 22c-5-5-10-6-15-4 4 5 9 7 15 4Z" />
-        <path d="M25 22v-9" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true">
-      <path d="M24 7 28 19l12 5-12 4-4 13-4-13-12-4 12-5 4-12Z" />
-      <path d="m37 7 1.5 4.5L43 13l-4.5 1.5L37 19l-1.5-4.5L31 13l4.5-1.5L37 7Z" />
-    </svg>
-  );
 }
 
 export default function AboutUs() {
@@ -122,28 +71,6 @@ export default function AboutUs() {
         </div>
       </section>
 
-      <section className={styles.philosophy}>
-        <div className={styles.sectionHeading}>
-          <ScrollReveal>
-            <span className={styles.eyebrow}>The HU&apos;U way</span>
-            <h2>Rooted in what matters</h2>
-            <p>Thoughtful hospitality, a natural sense of calm, and room to make the island your own.</p>
-          </ScrollReveal>
-        </div>
-        <div className={styles.principleGrid}>
-          {principles.map((principle) => (
-            <article className={styles.principleCard} key={principle.title}>
-              <div className={styles.principleTop}>
-                <span className={styles.principleIcon}><PrincipleIcon name={principle.icon} /></span>
-                <span className={styles.principleNumber}>{principle.number}</span>
-              </div>
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section className={styles.experience}>
         <div className={styles.experienceHeading}>
           <div>
@@ -167,7 +94,7 @@ export default function AboutUs() {
       <section className={styles.location}>
         <ScrollReveal className={styles.locationCopy}>
           <span className={styles.eyebrow}>The island, just beyond</span>
-          <h2>A Special Place in Lombok</h2>
+          <h2>A Special Place in Gili Trawangan</h2>
           <p>
             On Gili Trawangan, the shoreline is part of everyday life. Step into the coastal atmosphere,
             enjoy the open horizon, and let the island set the pace of your stay.

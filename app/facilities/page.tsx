@@ -4,7 +4,7 @@ import { siteAssets } from '@/lib/site-assets';
 const facilities = [
   ['Swimming Pool', '🏊', 'Cool off and unwind beside the tropical pool.', siteAssets.facilities.pool, 'Swimming pool at the hotel', 'center 65%'],
   ['Beachfront Sun Loungers', '🏖️', 'Relax beside the shore throughout the day.', siteAssets.facilities.loungers, 'Beachfront lounge chairs'],
-  ['High-Speed Wi-Fi', '📶', 'Stay connected throughout your island stay.', siteAssets.facilities.wifi, 'Wi-Fi connectivity area'],
+  ['Wi-Fi', '📶', 'Stay connected throughout your island stay.', siteAssets.facilities.wifi, 'Wi-Fi connectivity area'],
   ['Restaurant', '🍽️', 'Enjoy relaxed dining with fresh flavors.', siteAssets.facilities.restaurant, 'Hotel restaurant'],
   ['Island Bike Rental', '🚲', 'Explore Gili Trawangan by bicycle.', siteAssets.facilities.bike, 'Island bicycle rental'],
   ['Excursion Service', '🧭', 'Plan island excursions and local activities.', siteAssets.facilities.excursion, 'Island excursion destination'],

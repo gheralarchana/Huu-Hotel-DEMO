@@ -14,8 +14,8 @@ export default function GuestReviewPage() {
     <div className={styles.page}>
       <section className={styles.hero}>
         <Image
-          src="/images/main_slider1.jpg"
-          alt="Beachfront dining terrace and shoreline at HU’U BeachFront Hotel"
+          src="/images/guestreviewmain.jpeg"
+          alt="Guests and hotel team at HU’U BeachFront Hotel"
           fill
           loading="eager"
           sizes="100vw"

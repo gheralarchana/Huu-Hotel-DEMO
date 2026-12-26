@@ -140,7 +140,6 @@ export default function Home() {
               <span>Gili Trawangan, North Lombok, Indonesia</span>
               <span>Fast boat from Bali &amp; Bangsal Harbor, Lombok</span>
             </div>
-            <Link className="home-text-link" href="/location">View Map &amp; Directions <span aria-hidden="true">→</span></Link>
           </div>
           <div className="home-location-photo">
             <div className="home-photo home-photo--coast">

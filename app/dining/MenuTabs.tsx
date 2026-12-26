@@ -15,7 +15,7 @@ const categories = {
     { name: 'Sherly Temple', description: 'A crisp, refreshing signature drink with tropical citrus notes.', image: '/images/drinksignature1.jpg' },
     { name: 'Aperol Spritz', description: 'A colourful house special inspired by warm evenings over the sea.', image: '/images/drinksignature2.jpg' },
     { name: 'Lime Daiquiri', description: 'Fresh tropical flavours served chilled for a relaxed island moment.', image: '/images/drinksignature3.jpg' },
-    { name: 'Pina Colada', description: 'A light and lively signature drink perfect for sunset gatherings.', image: '/images/drinksignature4.jpg' }
+    { name: 'Pina Colada', description: 'A light and lively signature drink perfect for sunset gatherings.', image: '/images/pinacolana.jpeg' }
   ],
   Breakfast: [
     { name: 'HU\'U Tropical Breakfast', description: 'A balanced morning plate featuring tropical flavours and a hearty finish.', image: '/images/breakfastplate2.jpg' },

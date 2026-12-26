@@ -56,7 +56,7 @@ function RoomCard({ room, reverse = false }: { room: Room; reverse?: boolean }) 
           <p className="room-card__description">{room.description}</p>
         </div>
         <dl className="room-specs">
-          <div><dt>Room size</dt><dd>24 Square Meters</dd></div>
+          <div><dt>Room size</dt><dd>30 Square Meters</dd></div>
           <div><dt>Bed type</dt><dd>King Size Bed (180 cm x 200 cm)</dd></div>
         </dl>
         <div className="room-amenities">

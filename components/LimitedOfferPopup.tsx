@@ -111,38 +111,26 @@ export function LimitedOfferPopup() {
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="promotion-title"
-        aria-describedby="promotion-description"
+        aria-label={promotion.title}
         onKeyDown={handleDialogKeyDown}
       >
         <button ref={closeButtonRef} type="button" className={styles.close} aria-label="Close promotion" onClick={closePopup}>
-          <span aria-hidden="true">&times;</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
         <div className={styles.slide} key={promotion.id} aria-live="polite" aria-atomic="true">
           <div className={styles.visual}>
-            <Image src={promotion.image} alt={promotion.imageAlt} fill sizes="(max-width: 700px) 100vw, 48vw" />
-          </div>
-          <div className={styles.content}>
-            <div className={styles.eyebrow}>Sample promotion <span>{slideNumber} / {slideTotal}</span></div>
-            <span className={styles.highlight}>{promotion.highlight}</span>
-            <h2 id="promotion-title">{promotion.title}</h2>
-            <p id="promotion-description" className={styles.description}>{promotion.description}</p>
-            <div className={styles.controls}>
-              <button type="button" aria-label="Previous promotion" onClick={() => moveSlide(-1)}>←</button>
-              <div className={styles.indicators} role="group" aria-label="Choose a promotion">
-                {promotions.map((item, index) => (
-                  <button
-                    type="button"
-                    key={item.id}
-                    className={index === slideIndex ? styles.activeDot : ''}
-                    aria-label={`Show promotion ${index + 1}: ${item.title}`}
-                    aria-current={index === slideIndex ? 'true' : undefined}
-                    onClick={() => setSlideIndex(index)}
-                  />
-                ))}
+            <Image src={promotion.image} alt={promotion.imageAlt} fill sizes="(max-width: 700px) 100vw, 520px" />
+            {promotions.length > 1 && (
+              <div className={styles.controls} role="group" aria-label="Promotion navigation">
+                <button type="button" aria-label="Previous promotion" onClick={() => moveSlide(-1)}>←</button>
+                <span aria-live="polite">{slideNumber} / {slideTotal}</span>
+                <button type="button" aria-label="Next promotion" onClick={() => moveSlide(1)}>→</button>
               </div>
-              <button type="button" aria-label="Next promotion" onClick={() => moveSlide(1)}>→</button>
-            </div>
+            )}
+          </div>
+          <div className={styles.actionWrapper}>
             <Link href={promotion.href} className={styles.action} onClick={closePopup}>{promotion.actionLabel}</Link>
           </div>
         </div>

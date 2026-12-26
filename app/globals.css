@@ -64,7 +64,7 @@
 .site-mobile-nav a{line-height:1.4}
 .site-mobile-nav a.active{color:var(--secondary);font-weight:700}
 .site-menu-button:focus-visible,.site-nav a:focus-visible,.site-mobile-nav a:focus-visible,.site-button:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
-.home-hero__shade{background:linear-gradient(0deg,rgba(48,40,32,.74) 0%,rgba(48,40,32,.4) 46%,rgba(48,40,32,.14) 100%)}
+.home-hero__shade{background:linear-gradient(0deg,rgba(48,40,32,.52) 0%,rgba(48,40,32,.24) 46%,rgba(48,40,32,.08) 100%)}
 @media(max-width:1250px){
   .site-nav,.site-actions>.site-button{display:none}
   .site-menu-button{display:flex;flex-shrink:0}
@@ -197,3 +197,17 @@ body:has(.booking-page) .site-footer h4{color:#d8bd91}
 body:has(.booking-page) .site-footer__bottom{border-color:rgba(232,217,192,.25)}
 @media(max-width:700px){.booking-section{padding:52px 16px 64px}body:has(.booking-page) .site-footer__grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.booking-header{margin-bottom:24px}.booking-header p{font-size:15px}.booking-option{padding:24px 20px}body:has(.booking-page) .site-footer__grid{grid-template-columns:1fr}}
+
+.site-footer{background:var(--home-ink);border-color:#62584b}
+.site-footer h3{color:var(--home-cream)}
+.site-footer h4{color:#d8bd91}
+.site-footer p,.site-footer a,.site-footer__bottom{color:var(--home-beige)}
+.site-footer__bottom{border-color:rgba(232,217,192,.25)}
+.site-footer__grid{grid-template-columns:1.5fr 1fr 1fr}
+@media(max-width:900px){.site-footer__grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.site-footer__grid{grid-template-columns:1fr}}
+
+.home-experience-grid{width:calc(100% - 60px);margin-inline:auto}
+@media(max-width:600px){.home-experience-grid{width:calc(100% - 30px)}}
+
+.editorial-hero--gallery{background-image:linear-gradient(105deg,rgba(0,52,74,.93),rgba(0,52,74,.55)),url('/images/excursionservice.jpg')}

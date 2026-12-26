@@ -32,7 +32,7 @@ export default function Gallery() {
 
   return (
     <>
-      <PageIntro eyebrow="Hotel Gallery" title="A view of island life." description="A configurable photo library for the hotel’s approved beachfront, room, dining, and facility imagery." />
+      <PageIntro className="editorial-hero--gallery" eyebrow="Hotel Gallery" title="A view of island life." description="A configurable photo library for the hotel’s approved beachfront, room, dining, and facility imagery." />
       <section className="content-wrap">
         <div className="gallery-grid">
           {siteAssets.gallery.map((src, index) => (

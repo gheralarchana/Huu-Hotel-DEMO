@@ -1,9 +1,9 @@
 export const siteAssets = {
   home: {
     hero: [
-      { src: '/images/main_slider1.jpg', alt: 'Hu’u Beach Front Hotel close to the Gili Trawangan shoreline' },
-      { src: '/images/main_slider2.jpeg', alt: 'Hotel courtyard and swimming pool beside the tropical gardens' },
       { src: '/images/hero4.jpg', alt: 'Afternoon atmosphere around the hotel and pool' },
+      { src: '/images/main_slider2.jpeg', alt: 'Hotel courtyard and swimming pool beside the tropical gardens' },
+      { src: '/images/hotelview3.jpg', alt: 'Hu’u Beach Front Hotel close to the Gili Trawangan shoreline' },
       { src: '/images/viewhotel2.jpg', alt: 'Panoramic view of the hotel and surrounding island landscape' },
       { src: '/images/hero6.jpg', alt: 'Hotel bedroom interior with natural wood details' }
     ],
@@ -52,9 +52,9 @@ export const siteAssets = {
     superiorBedroom: '/images/superior.jpeg',
     deluxePool: '/images/main_slider5.jpg',
     deluxeBedroom: '/images/deluxe.jpeg',
-    superiorListingPrimary: '/images/aboutus.jpeg',
+    superiorListingPrimary: '/images/lorong.jpg',
     superiorListingSecondary: '/images/rooms3.jpeg',
-    deluxeListingPrimary: '/images/main_slider5.jpg',
+    deluxeListingPrimary: '/images/facilities.jpg',
     deluxeListingSecondary: '/images/hero1.jpg'
   },
   dining: {
@@ -69,8 +69,8 @@ export const siteAssets = {
   },
   facilities: {
     hero: '/images/main_slider3.jpg',
-    pool: '/images/swimmingpool.jpg',
-    loungers: '/images/sunloungers1.jpg',
+    pool: '/images/facilities.jpg',
+    loungers: '/images/sunloungers_edit.jpeg',
     wifi: '/images/highspeedwifi.png',
     restaurant: '/images/restaurant.jpg',
     bike: '/images/bikerental.jpg',

@@ -14,7 +14,7 @@ const moments = [
   {
     title: 'Beachfront dining',
     description: 'Settle in by the shore and enjoy the ocean breeze with every meal.',
-    image: '/images/beachfrontdining.jpg',
+    image: '/images/beachfrontdiningedit.jpg',
     alt: 'Beachfront dining area at HU’U Beach Front Hotel',
     loading: 'eager' as const
   },
@@ -43,7 +43,7 @@ export default function Dining() {
   return (
     <div className={styles.page}>
       <section className={styles.hero}>
-        <Image src="/images/restaurant.jpg" alt="Beachfront restaurant at HU'U Beach Front Hotel" fill priority sizes="100vw" className={styles.heroImage} />
+        <Image src="/images/restaurant.jpg" alt="Beachfront restaurant at HU'U Beach Front Hotel" fill priority sizes="100vw" className={styles.heroImage} loading="eager" />
         <div className={styles.heroShade} />
         <div className={styles.heroContent}>
           <div className={styles.heroCopy}>
@@ -52,7 +52,7 @@ export default function Dining() {
             <p>Island flavours, warm hospitality, and unhurried moments beside the sea.</p>
           </div>
           <div className={styles.actions}>
-            <a className="home-button home-button--accent home-button--attention" href="mailto:reservation@hbfgilit.com?subject=Restaurant%20Table%20Reservation">Reserve a table</a>
+            <Link className="home-button home-button--accent home-button--attention" href="/contact">Reserve a table</Link>
           </div>
         </div>
       </section>

@@ -127,7 +127,7 @@ export default async function RoomDetail({ searchParams }: { searchParams: Promi
             </div>
 
             <dl className="room-detail-specs">
-              <div><dt>Room size</dt><dd>24 Square Meters</dd></div>
+              <div><dt>Room size</dt><dd>30 Square Meters</dd></div>
               <div><dt>Occupancy</dt><dd>Family-friendly</dd></div>
               <div><dt>Bed setup</dt><dd>King Size Bed (180 cm x 200 cm)</dd></div>
               <div><dt>View</dt><dd>{room.view}</dd></div>

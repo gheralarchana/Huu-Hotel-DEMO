@@ -136,7 +136,7 @@
 }
 
 .story {
-  padding: 116px 40px 124px;
+  padding: 116px 40px 84px;
   background: var(--about-cream);
 }
 
@@ -180,7 +180,6 @@
 }
 
 .storyCopy h2,
-.sectionHeading h2,
 .experienceHeading h2,
 .locationCopy h2 {
   margin: 12px 0 20px;
@@ -190,7 +189,6 @@
 }
 
 .storyCopy p,
-.sectionHeading p,
 .experienceHeading > p,
 .locationCopy > p {
   color: #62584b;
@@ -224,98 +222,13 @@
   transform: translate(3px, -3px);
 }
 
-.philosophy {
-  padding: 100px 40px 112px;
+.experience {
+  padding: 84px 40px 116px;
   background: #efe7d8;
 }
 
-.sectionHeading {
-  max-width: 650px;
-  margin: 0 auto 46px;
-  text-align: center;
-}
-
-.sectionHeading h2 {
-  margin-bottom: 12px;
-}
-
-.sectionHeading p {
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.principleGrid {
-  display: grid;
-  width: min(100%, 1200px);
-  margin: 0 auto;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.principleCard {
-  min-height: 248px;
-  padding: 30px 30px 32px;
-  border: 1px solid rgba(167, 123, 78, .24);
-  background: rgba(248, 245, 239, .72);
-  transition: transform .35s ease, box-shadow .35s ease, background-color .35s ease;
-}
-
-.principleCard:hover {
-  transform: translateY(-5px);
-  background: var(--about-cream);
-  box-shadow: 0 18px 34px rgba(73, 53, 34, .08);
-}
-
-.principleTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 30px;
-}
-
-.principleIcon {
-  display: grid;
-  width: 47px;
-  height: 47px;
-  place-items: center;
-  border: 1px solid rgba(167, 123, 78, .32);
-  border-radius: 50%;
+.experience .eyebrow {
   color: var(--about-wood);
-}
-
-.principleIcon svg {
-  width: 25px;
-  height: 25px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.35;
-}
-
-.principleNumber {
-  color: var(--about-wood);
-  font-size: 10px;
-  letter-spacing: .12em;
-}
-
-.principleCard h3 {
-  margin: 0 0 9px;
-  color: var(--about-ink);
-  font: 400 24px/1.2 var(--font-playfair), serif;
-}
-
-.principleCard p {
-  max-width: 300px;
-  margin: 0;
-  color: #62584b;
-  font-size: 13px;
-  line-height: 1.75;
-}
-
-.experience {
-  padding: 108px 40px 116px;
-  background: var(--about-cream);
 }
 
 .experienceHeading {
@@ -330,11 +243,13 @@
 .experienceHeading h2 {
   max-width: 600px;
   margin-bottom: 0;
+  color: var(--about-brown);
 }
 
 .experienceHeading > p {
   max-width: 360px;
   margin: 0 0 4px;
+  color: #62584b;
 }
 
 .gallery {
@@ -405,7 +320,7 @@
   align-items: center;
   gap: clamp(50px, 9vw, 120px);
   padding: 100px max(40px, calc((100vw - 1200px) / 2)) 110px;
-  background: #efe7d8;
+  background: #fff;
 }
 
 .locationCopy {
@@ -579,14 +494,6 @@
     height: 460px;
   }
 
-  .principleGrid {
-    gap: 12px;
-  }
-
-  .principleCard {
-    padding: 24px 20px;
-  }
-
   .gallery {
     grid-template-rows: 210px 190px;
     gap: 12px;
@@ -630,7 +537,7 @@
   }
 
   .story {
-    padding: 66px 22px 72px;
+    padding: 66px 22px 58px;
   }
 
   .storyGrid {
@@ -649,40 +556,13 @@
   }
 
   .storyCopy h2,
-  .sectionHeading h2,
   .experienceHeading h2,
   .locationCopy h2 {
     font-size: clamp(36px, 9vw, 46px);
   }
 
-  .philosophy {
-    padding: 68px 22px 74px;
-  }
-
-  .sectionHeading {
-    margin-bottom: 30px;
-  }
-
-  .principleGrid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .principleCard {
-    min-height: 0;
-    padding: 22px 23px 24px;
-  }
-
-  .principleTop {
-    margin-bottom: 20px;
-  }
-
-  .principleCard h3 {
-    font-size: 23px;
-  }
-
   .experience {
-    padding: 72px 22px 76px;
+    padding: 58px 22px 76px;
   }
 
   .experienceHeading {
@@ -761,7 +641,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .image,
-  .principleCard,
   .heroScroll span,
   .textLink span,
   .revealVisible {

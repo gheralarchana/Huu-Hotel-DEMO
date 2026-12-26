@@ -21,7 +21,7 @@
 .dialog {
   position: relative;
   z-index: 1;
-  width: min(100%, 940px);
+  width: min(100%, 520px);
   max-height: calc(100dvh - 40px);
   overflow: auto;
   border: 1px solid rgba(201, 168, 117, 0.75);
@@ -36,153 +36,104 @@
   z-index: 2;
   top: 16px;
   right: 16px;
-  display: grid;
+  display: flex;
   width: 42px;
   height: 42px;
-  place-items: center;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: 1px solid rgba(73, 53, 34, 0.2);
   border-radius: 50%;
   background: #f8f5ef;
   color: #493522;
   cursor: pointer;
-  font: 28px/1 var(--font-jakarta), sans-serif;
-  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .close:hover {
-  transform: rotate(90deg);
   background: #e8d5b5;
+}
+
+.close svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
 }
 
 .slide {
   display: grid;
-  min-height: 430px;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: 1fr;
   animation: slide-in 260ms ease both;
 }
 
 .visual {
   position: relative;
-  min-height: 430px;
+  height: min(68dvh, 620px);
   overflow: hidden;
-  background: #c9a875;
+  background: #29251f;
 }
 
 .visual img {
-  object-fit: cover;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: clamp(30px, 5vw, 58px);
-  color: #29251f;
-}
-
-.eyebrow {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: #a77b4e;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.eyebrow span {
-  color: #746654;
-  letter-spacing: 0.08em;
-}
-
-.highlight {
-  display: inline-flex;
-  margin-top: 24px;
-  padding: 8px 12px;
-  border: 1px solid rgba(167, 123, 78, 0.35);
-  border-radius: 999px;
-  background: #efe5d2;
-  color: #493522;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.content h2 {
-  margin: 14px 0 12px;
-  color: #493522;
-  font: 400 clamp(30px, 4vw, 44px)/1.08 var(--font-playfair), serif;
-}
-
-.description {
-  margin: 0;
-  color: #62584b;
-  font-size: 14px;
-  line-height: 1.75;
+  object-fit: contain;
 }
 
 .controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
   display: flex;
-  width: 100%;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 26px;
+  pointer-events: none;
 }
 
-.controls > button {
+.controls button {
   display: grid;
   width: 40px;
   height: 40px;
-  flex: 0 0 40px;
   place-items: center;
-  border: 1px solid rgba(73, 53, 34, 0.22);
+  border: 1px solid rgba(248, 245, 239, 0.6);
   border-radius: 50%;
-  background: transparent;
-  color: #493522;
+  background: rgba(41, 37, 31, 0.78);
+  color: #f8f5ef;
   cursor: pointer;
-  font-size: 18px;
+  font-size: 20px;
+  pointer-events: auto;
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.controls > button:hover {
+.controls button:hover {
   transform: translateY(-2px);
-  background: #e8d5b5;
-}
-
-.indicators {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.indicators button {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: #c9a875;
-  cursor: pointer;
-  transition: width 180ms ease, background-color 180ms ease;
-}
-
-.indicators .activeDot {
-  width: 24px;
   background: #493522;
 }
 
+.controls span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(41, 37, 31, 0.78);
+  color: #f8f5ef;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.actionWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #f8f5ef;
+}
+
 .action {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   min-height: 48px;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
   padding: 12px 20px;
   border: 1px solid #493522;
   background: #493522;
@@ -238,24 +189,11 @@
   }
 
   .visual {
-    min-height: 0;
-    height: min(38dvh, 270px);
+    height: min(58dvh, 520px);
   }
 
-  .content {
-    padding: 26px 24px 24px;
-  }
-
-  .highlight {
-    margin-top: 16px;
-  }
-
-  .content h2 {
-    font-size: clamp(28px, 8vw, 36px);
-  }
-
-  .controls {
-    margin-top: 20px;
+  .actionWrapper {
+    padding: 12px;
   }
 }
 
@@ -267,8 +205,7 @@
   }
 
   .close,
-  .controls > button,
-  .indicators button,
+  .controls button,
   .action {
     transition: none;
   }
